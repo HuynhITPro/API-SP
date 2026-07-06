@@ -93,6 +93,7 @@
             this.xrTableRow45 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell138 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell139 = new DevExpress.XtraReports.UI.XRTableCell();
+            this.xrTableCell229 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableRow46 = new DevExpress.XtraReports.UI.XRTableRow();
             this.xrTableCell142 = new DevExpress.XtraReports.UI.XRTableCell();
             this.xrTableCell143 = new DevExpress.XtraReports.UI.XRTableCell();
@@ -368,7 +369,6 @@
             this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
             this.xrLabel3 = new DevExpress.XtraReports.UI.XRLabel();
             this.objectDataSource1 = new DevExpress.DataAccess.ObjectBinding.ObjectDataSource(this.components);
-            this.xrTableCell229 = new DevExpress.XtraReports.UI.XRTableCell();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).BeginInit();
@@ -849,7 +849,7 @@
             this.xrTableCell115.StylePriority.UseBorders = false;
             this.xrTableCell115.StylePriority.UsePadding = false;
             this.xrTableCell115.Text = "Địa chỉ <i>(Add)</i>:";
-            this.xrTableCell115.Weight = 1.6977658597097687D;
+            this.xrTableCell115.Weight = 2.828863443614094D;
             // 
             // xrTableCell116
             // 
@@ -862,7 +862,7 @@
             this.xrTableCell116.StylePriority.UseBorders = false;
             this.xrTableCell116.StylePriority.UseFont = false;
             this.xrTableCell116.StylePriority.UsePadding = false;
-            this.xrTableCell116.Weight = 1.1752827256618525D;
+            this.xrTableCell116.Weight = 0.044185141757527191D;
             // 
             // xrTableRow40
             // 
@@ -1251,6 +1251,19 @@
             this.xrTableCell139.StylePriority.UsePadding = false;
             this.xrTableCell139.Text = "Thanh toán chi phí test theo INV 2509-153 (25/09/2025)";
             this.xrTableCell139.Weight = 2.6482012255425191D;
+            // 
+            // xrTableCell229
+            // 
+            this.xrTableCell229.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right)));
+            this.xrTableCell229.Dpi = 254F;
+            this.xrTableCell229.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTableCell229.Multiline = true;
+            this.xrTableCell229.Name = "xrTableCell229";
+            this.xrTableCell229.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 5, 0, 254F);
+            this.xrTableCell229.StylePriority.UseBorders = false;
+            this.xrTableCell229.StylePriority.UseFont = false;
+            this.xrTableCell229.StylePriority.UsePadding = false;
+            this.xrTableCell229.Weight = 0.22484735982910176D;
             // 
             // xrTableRow46
             // 
@@ -4943,19 +4956,6 @@
             // 
             this.objectDataSource1.DataSourceType = null;
             this.objectDataSource1.Name = "objectDataSource1";
-            // 
-            // xrTableCell229
-            // 
-            this.xrTableCell229.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Right)));
-            this.xrTableCell229.Dpi = 254F;
-            this.xrTableCell229.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F, DevExpress.Drawing.DXFontStyle.Bold);
-            this.xrTableCell229.Multiline = true;
-            this.xrTableCell229.Name = "xrTableCell229";
-            this.xrTableCell229.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 5, 0, 254F);
-            this.xrTableCell229.StylePriority.UseBorders = false;
-            this.xrTableCell229.StylePriority.UseFont = false;
-            this.xrTableCell229.StylePriority.UsePadding = false;
-            this.xrTableCell229.Weight = 0.22484735982910176D;
             // 
             // XtraRp_UNCNgoaiTe
             // 

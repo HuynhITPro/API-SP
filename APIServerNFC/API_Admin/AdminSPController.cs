@@ -831,7 +831,7 @@ namespace APIServerNFC.API_Admin
                             }
                         }
                         XuLyReport xuLyReport = new XuLyReport();
-                        DataTable dt=new DataTable();
+                        DataTable dt = new DataTable();
                         // ---------- Lấy dữ liệu ----------
                         if (input.IsDataSet)
                         {
@@ -843,10 +843,10 @@ namespace APIServerNFC.API_Admin
                             dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);
                             xuLyReport.GetReport(input, dt, pdfStream);
                         }
-                           
+
 
                         // ---------- Xuất PDF ----------
-                      
+
 
                         byte[] pdfBytes = pdfStream.ToArray();
 
@@ -1054,7 +1054,7 @@ namespace APIServerNFC.API_Admin
         [HttpPost]
         public async Task<IActionResult> ExportExcelAsync([FromBody] GetDataFromSql lstParameter)
         {
-            
+
             string sql = prs.Decrypt(lstParameter.sql);
             // List<SqlParameter> lst = listParameter.lstparameter;
             string json = lstParameter.json;
@@ -1104,82 +1104,7 @@ namespace APIServerNFC.API_Admin
 
 
 
-        //[Route("zk")]
-        //[HttpPost]
-        //public async Task<IActionResult> ReceiveAsync([FromForm] AttendanceModel data)
-        //{
-        //    await using (SqlConnection sqlConnection = prs.Connect())
-        //    {
-        //        sqlConnection.Open();
-        //        SqlCommand sqlCommand = new SqlCommand();
-        //        sqlCommand.Connection = sqlConnection;
-        //        try
-        //        {
-        //            string s = $"Log từ {data.deviceSN} - {data.userID} lúc {data.time}";
-        //            sqlCommand.CommandText = string.Format(@"INSERT INTO [test].[dbo].[dbtest]([Test])VALUES(N'{0}')",s);
-        //            sqlCommand.Connection=sqlConnection;
-        //            sqlCommand.ExecuteNonQuery();
-        //            sqlConnection.Close();
-        //            sqlCommand.Parameters.Clear();
-        //            sqlCommand.Dispose();
-
-
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            return new JsonResult("Lỗi: " + ex.Message); //string s = ex.Message;
-        //        }
-        //    }
-        //        //object ob = new 
-        //        Console.WriteLine($"Log từ {data.deviceSN} - {data.userID} lúc {data.time}");
-        //    // Lưu vào DB hoặc xử lý logic tại đây
-        //    return Ok("Received");
-        //}
-        [HttpPost("zk")]
-        public async Task<IActionResult> Receive()
-        {
-            using var reader = new StreamReader(Request.Body);
-            var body = await reader.ReadToEndAsync();
-            Console.WriteLine("Received from ZKTeco: " + body);
-            await using (SqlConnection sqlConnection = prs.Connect())
-            {
-                sqlConnection.Open();
-                SqlCommand sqlCommand = new SqlCommand();
-                sqlCommand.Connection = sqlConnection;
-                try
-                {
-                    string s = $"Log nhé {body}";
-                    sqlCommand.CommandText = string.Format(@"INSERT INTO [test].[dbo].[dbtest]([Test])VALUES(N'{0}')", s);
-                    sqlCommand.Connection = sqlConnection;
-                    sqlCommand.ExecuteNonQuery();
-                    sqlConnection.Close();
-                    sqlCommand.Parameters.Clear();
-                    sqlCommand.Dispose();
-
-
-                }
-                catch (Exception ex)
-                {
-                    return new JsonResult("Lỗi: " + ex.Message); //string s = ex.Message;
-                }
-            }
-            return Ok("OK");
-        }
-
-        public class AttendanceModel
-        {
-            public string deviceSN { get; set; }
-            public string userID { get; set; }
-            public string time { get; set; }
-            public string Event { get; set; }
-            public IFormFile image { get; set; } // nếu máy gửi kèm ảnh
-        }
-
-        public class FileInfo
-        {
-            public string userid { get; set; }
-            public IFormFile file { get; set; }
-        }
+    
         public class FileViewModel
         {
             public string name { get; set; }
@@ -1192,18 +1117,6 @@ namespace APIServerNFC.API_Admin
             public string NhaMay { get; set; }
             public string KhachHang { get; set; }
         }
-
-        public class TonMatBangList
-        {
-            public string NhaMay { get; set; }
-            public string KhachHang { get; set; }
-            public List<string> lstmasp { get; set; }
-            public int DongBo { get; set; }
-            public int SPMua { get; set; }
-            public bool Quydoichitiet { get; set; }
-        }
-
-    
         private async Task SendMsgPrintAsync(string id, string topic, DataTable dt)
         {
             InPhieuJson inPhieuJson = new InPhieuJson();
@@ -1284,7 +1197,8 @@ namespace APIServerNFC.API_Admin
 
         }
 
-
-
+        
+      
+        
     }
 }

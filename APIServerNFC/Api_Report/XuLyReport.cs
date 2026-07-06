@@ -1,4 +1,4 @@
-﻿using DevExpress.XtraCharts;
+﻿
 using DevExpress.XtraReports.UI;
 using Newtonsoft.Json;
 using System;
@@ -95,6 +95,10 @@ namespace APIServerNFC.Api_Report
                     report = new XtraRp_PhieuGiaoHang();
                     XtraRp_PhieuGiaoHang(report, getDataFromSql, dtsource, stream);
                     break;
+                case "XtraRp_DinhMucSanPham":
+                    report = new XtraRp_DinhMucSanPham();
+                    XtraRp_DinhMucSanPham(report, getDataFromSql, dtsource, stream);
+                    break;
                 default:
                    if(report!=null)
                     {
@@ -122,6 +126,7 @@ namespace APIServerNFC.Api_Report
                     report = new XtraRp_PhieuGiaoNhanNoiBo_TonKho();
                     XtraRp_PhieuGiaoNhanNoiBo_TonKho(report, getDataFromSql, dtsource, stream);
                     break;
+               
                 default:
                     if (report != null)
                     {
@@ -916,6 +921,34 @@ namespace APIServerNFC.Api_Report
 
 
             }
+        }
+       
+        public void XtraRp_DinhMucSanPham(XtraReport report, GetDataFromSql classReport, DataTable dtsource, MemoryStream stream)
+        {
+            XtraRp_DinhMucSanPham xtraRp_DinhMucSanPham = (XtraRp_DinhMucSanPham)report;
+            string json = dtsource.Rows[0]["jsonout"].ToString();
+
+            CustomRootDinhMuc customRootDinhMuc= JsonConvert.DeserializeObject<CustomRootDinhMuc>(json);
+            
+            XRSubreport subphuluc = xtraRp_DinhMucSanPham.FindControl("subPhuLuc", true) as XRSubreport;
+            XtraRp_DinhMuc_PhuLuc rp_DinhMuc_PhuLuc = (XtraRp_DinhMuc_PhuLuc)subphuluc.ReportSource;
+            rp_DinhMuc_PhuLuc.DataSource= customRootDinhMuc.lstphuluc;
+
+            XRSubreport subSanPham = xtraRp_DinhMucSanPham.FindControl("subSanPham", true) as XRSubreport;
+            XtraRp_DinhMuc_SanPhamHeader xtraRp_DinhMuc_SanPhamHeader = (XtraRp_DinhMuc_SanPhamHeader)subSanPham.ReportSource;
+            xtraRp_DinhMuc_SanPhamHeader.DataSource = customRootDinhMuc.lstsanpham;
+            //subSummary
+
+            XRSubreport subSummary = xtraRp_DinhMucSanPham.FindControl("subSummary", true) as XRSubreport;
+            XtraRp_DinhMucSummary xtraRp_DinhMucSummary = (XtraRp_DinhMucSummary)subSummary.ReportSource;
+            xtraRp_DinhMucSummary.DataSource = customRootDinhMuc.lstTongHopLoaiGo;
+
+            XRSubreport subfooter = xtraRp_DinhMucSanPham.FindControl("subFooter", true) as XRSubreport;
+            XtraRp_DinhMucDuyetFooter xtraRp_DinhMucDuyetFooter = (XtraRp_DinhMucDuyetFooter)subfooter.ReportSource;
+            xtraRp_DinhMucDuyetFooter.DataSource = customRootDinhMuc.lstsanpham;
+
+            xtraRp_DinhMucSanPham.DataSource = customRootDinhMuc.lstdata;
+            xtraRp_DinhMucSanPham.ExportToPdf(stream);
         }
         public void Err(string Err, MemoryStream stream)
         {
