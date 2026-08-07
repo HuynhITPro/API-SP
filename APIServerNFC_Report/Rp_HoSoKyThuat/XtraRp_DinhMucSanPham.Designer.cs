@@ -61,6 +61,8 @@
             this.SubBand2 = new DevExpress.XtraReports.UI.SubBand();
             this.xrLabel2 = new DevExpress.XtraReports.UI.XRLabel();
             this.ReportHeader = new DevExpress.XtraReports.UI.ReportHeaderBand();
+            this.SubBand1 = new DevExpress.XtraReports.UI.SubBand();
+            this.subtrangbia = new DevExpress.XtraReports.UI.XRSubreport();
             this.SubBand4 = new DevExpress.XtraReports.UI.SubBand();
             this.subPhuLuc = new DevExpress.XtraReports.UI.XRSubreport();
             this.xrTable1 = new DevExpress.XtraReports.UI.XRTable();
@@ -116,10 +118,10 @@
             this.SubBand3 = new DevExpress.XtraReports.UI.SubBand();
             this.subFooter = new DevExpress.XtraReports.UI.XRSubreport();
             this.PageFooter = new DevExpress.XtraReports.UI.PageFooterBand();
-            this.xrLabel4 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrPageInfo1 = new DevExpress.XtraReports.UI.XRPageInfo();
-            this.xrLabel3 = new DevExpress.XtraReports.UI.XRLabel();
-            this.xrPictureBox3 = new DevExpress.XtraReports.UI.XRPictureBox();
+            this.xrTrangNumber = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbdiengiaiphienban = new DevExpress.XtraReports.UI.XRLabel();
+            this.lbTailieukythuat = new DevExpress.XtraReports.UI.XRLabel();
+            this.xrImgMoc = new DevExpress.XtraReports.UI.XRPictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable4)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.xrTable3)).BeginInit();
@@ -147,7 +149,6 @@
             this.Detail.Name = "Detail";
             this.Detail.SubBands.AddRange(new DevExpress.XtraReports.UI.SubBand[] {
             this.SubBand2});
-            this.Detail.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.Detail_BeforePrint);
             this.Detail.AfterPrint += new System.EventHandler(this.Detail_AfterPrint);
             // 
             // xrTable4
@@ -254,7 +255,7 @@
             this.xrTableCell64.StylePriority.UseBorders = false;
             this.xrTableCell64.StylePriority.UseTextAlignment = false;
             this.xrTableCell64.Text = "C TIẾT \r\n( T,L,\r\nTR, C)";
-            this.xrTableCell64.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
+            this.xrTableCell64.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
             this.xrTableCell64.Weight = 0.48616863119630116D;
             // 
             // xrTableCell65
@@ -586,7 +587,25 @@
             this.ReportHeader.Name = "ReportHeader";
             this.ReportHeader.PageBreak = DevExpress.XtraReports.UI.PageBreak.AfterBandExceptLastEntry;
             this.ReportHeader.SubBands.AddRange(new DevExpress.XtraReports.UI.SubBand[] {
+            this.SubBand1,
             this.SubBand4});
+            // 
+            // SubBand1
+            // 
+            this.SubBand1.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
+            this.subtrangbia});
+            this.SubBand1.Dpi = 254F;
+            this.SubBand1.HeightF = 58.42F;
+            this.SubBand1.Name = "SubBand1";
+            this.SubBand1.PageBreak = DevExpress.XtraReports.UI.PageBreak.AfterBand;
+            // 
+            // subtrangbia
+            // 
+            this.subtrangbia.Dpi = 254F;
+            this.subtrangbia.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.subtrangbia.Name = "subtrangbia";
+            this.subtrangbia.SizeF = new System.Drawing.SizeF(2870F, 58.42F);
+            this.subtrangbia.AfterPrint += new System.EventHandler(this.subtrangbia_AfterPrint);
             // 
             // SubBand4
             // 
@@ -595,6 +614,7 @@
             this.SubBand4.Dpi = 254F;
             this.SubBand4.HeightF = 58.42F;
             this.SubBand4.Name = "SubBand4";
+            this.SubBand4.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.SubBand4_BeforePrint);
             // 
             // subPhuLuc
             // 
@@ -602,6 +622,7 @@
             this.subPhuLuc.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
             this.subPhuLuc.Name = "subPhuLuc";
             this.subPhuLuc.SizeF = new System.Drawing.SizeF(2870F, 58.42F);
+            this.subPhuLuc.AfterPrint += new System.EventHandler(this.subPhuLuc_AfterPrint);
             // 
             // xrTable1
             // 
@@ -699,6 +720,7 @@
             this.SubBand7.Dpi = 254F;
             this.SubBand7.HeightF = 206.1166F;
             this.SubBand7.Name = "SubBand7";
+            this.SubBand7.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.SubBand7_BeforePrint);
             this.SubBand7.AfterPrint += new System.EventHandler(this.SubBand7_AfterPrint);
             // 
             // xrTable3
@@ -807,10 +829,12 @@
             // 
             this.xrTableCell22.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top)));
             this.xrTableCell22.Dpi = 254F;
+            this.xrTableCell22.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
             this.xrTableCell22.Multiline = true;
             this.xrTableCell22.Name = "xrTableCell22";
             this.xrTableCell22.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 254F);
             this.xrTableCell22.StylePriority.UseBorders = false;
+            this.xrTableCell22.StylePriority.UseFont = false;
             this.xrTableCell22.StylePriority.UsePadding = false;
             this.xrTableCell22.StylePriority.UseTextAlignment = false;
             this.xrTableCell22.Text = "Số lượng";
@@ -897,8 +921,10 @@
             this.xrTableCell49.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
             this.xrTableCell49.Multiline = true;
             this.xrTableCell49.Name = "xrTableCell49";
+            this.xrTableCell49.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 254F);
             this.xrTableCell49.StylePriority.UseBorders = false;
             this.xrTableCell49.StylePriority.UseFont = false;
+            this.xrTableCell49.StylePriority.UsePadding = false;
             this.xrTableCell49.StylePriority.UseTextAlignment = false;
             this.xrTableCell49.Text = "Thông tin liên quan đến chi tiết ghép (nếu có)";
             this.xrTableCell49.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleCenter;
@@ -1298,66 +1324,72 @@
             // PageFooter
             // 
             this.PageFooter.Controls.AddRange(new DevExpress.XtraReports.UI.XRControl[] {
-            this.xrLabel4,
-            this.xrPageInfo1,
-            this.xrLabel3,
-            this.xrPictureBox3});
+            this.xrTrangNumber,
+            this.lbdiengiaiphienban,
+            this.lbTailieukythuat,
+            this.xrImgMoc});
             this.PageFooter.Dpi = 254F;
             this.PageFooter.HeightF = 103.7167F;
             this.PageFooter.Name = "PageFooter";
+            this.PageFooter.BeforePrint += new DevExpress.XtraReports.UI.BeforePrintEventHandler(this.PageFooter_BeforePrint);
             // 
-            // xrLabel4
+            // xrTrangNumber
             // 
-            this.xrLabel4.Dpi = 254F;
-            this.xrLabel4.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[UserDuyet]")});
-            this.xrLabel4.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
-            this.xrLabel4.ForeColor = System.Drawing.Color.Gray;
-            this.xrLabel4.LocationFloat = new DevExpress.Utils.PointFloat(1073.132F, 0F);
-            this.xrLabel4.Multiline = true;
-            this.xrLabel4.Name = "xrLabel4";
-            this.xrLabel4.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel4.SizeF = new System.Drawing.SizeF(956.7334F, 58.42F);
-            this.xrLabel4.StylePriority.UseFont = false;
-            this.xrLabel4.StylePriority.UseForeColor = false;
-            this.xrLabel4.Text = "Tài liệu kỹ thuật công ty Scansia Pacific";
-            this.xrLabel4.TextFormatString = "Duyệt bởi: {0}";
+            this.xrTrangNumber.Dpi = 254F;
+            this.xrTrangNumber.LocationFloat = new DevExpress.Utils.PointFloat(2509.05F, 0F);
+            this.xrTrangNumber.Multiline = true;
+            this.xrTrangNumber.Name = "xrTrangNumber";
+            this.xrTrangNumber.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
+            this.xrTrangNumber.SizeF = new System.Drawing.SizeF(348.2498F, 58.42F);
+            this.xrTrangNumber.StylePriority.UseTextAlignment = false;
+            this.xrTrangNumber.Text = "xrTrangNumber";
+            this.xrTrangNumber.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
+            this.xrTrangNumber.PrintOnPage += new DevExpress.XtraReports.UI.PrintOnPageEventHandler(this.xrTrangNumber_PrintOnPage);
             // 
-            // xrPageInfo1
+            // lbdiengiaiphienban
             // 
-            this.xrPageInfo1.Dpi = 254F;
-            this.xrPageInfo1.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F);
-            this.xrPageInfo1.LocationFloat = new DevExpress.Utils.PointFloat(2525.388F, 0F);
-            this.xrPageInfo1.Name = "xrPageInfo1";
-            this.xrPageInfo1.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrPageInfo1.SizeF = new System.Drawing.SizeF(319.6116F, 58.42002F);
-            this.xrPageInfo1.StylePriority.UseFont = false;
-            this.xrPageInfo1.StylePriority.UseTextAlignment = false;
-            this.xrPageInfo1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopRight;
-            this.xrPageInfo1.TextFormatString = "Trang {0}|{1}";
+            this.lbdiengiaiphienban.Dpi = 254F;
+            this.lbdiengiaiphienban.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty([UserDuyet]),\'Phiên bản xem trước, chưa được duyệt\',\'Duyệt bởi:" +
+                    "\'+[UserDuyet])")});
+            this.lbdiengiaiphienban.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.lbdiengiaiphienban.ForeColor = System.Drawing.Color.Gray;
+            this.lbdiengiaiphienban.LocationFloat = new DevExpress.Utils.PointFloat(1073.132F, 0F);
+            this.lbdiengiaiphienban.Multiline = true;
+            this.lbdiengiaiphienban.Name = "lbdiengiaiphienban";
+            this.lbdiengiaiphienban.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
+            this.lbdiengiaiphienban.SizeF = new System.Drawing.SizeF(1425.406F, 58.42F);
+            this.lbdiengiaiphienban.StylePriority.UseFont = false;
+            this.lbdiengiaiphienban.StylePriority.UseForeColor = false;
+            this.lbdiengiaiphienban.Text = "Duyệt bởi:";
+            this.lbdiengiaiphienban.PrintOnPage += new DevExpress.XtraReports.UI.PrintOnPageEventHandler(this.lbdiengiaiphienban_PrintOnPage);
             // 
-            // xrLabel3
+            // lbTailieukythuat
             // 
-            this.xrLabel3.Dpi = 254F;
-            this.xrLabel3.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
-            this.xrLabel3.ForeColor = System.Drawing.Color.Gray;
-            this.xrLabel3.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.xrLabel3.Multiline = true;
-            this.xrLabel3.Name = "xrLabel3";
-            this.xrLabel3.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel3.SizeF = new System.Drawing.SizeF(956.7334F, 58.42F);
-            this.xrLabel3.StylePriority.UseFont = false;
-            this.xrLabel3.StylePriority.UseForeColor = false;
-            this.xrLabel3.Text = "Tài liệu kỹ thuật công ty Scansia Pacific";
+            this.lbTailieukythuat.Dpi = 254F;
+            this.lbTailieukythuat.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F);
+            this.lbTailieukythuat.ForeColor = System.Drawing.Color.Gray;
+            this.lbTailieukythuat.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.lbTailieukythuat.Multiline = true;
+            this.lbTailieukythuat.Name = "lbTailieukythuat";
+            this.lbTailieukythuat.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
+            this.lbTailieukythuat.SizeF = new System.Drawing.SizeF(956.7334F, 58.42F);
+            this.lbTailieukythuat.StylePriority.UseFont = false;
+            this.lbTailieukythuat.StylePriority.UseForeColor = false;
+            this.lbTailieukythuat.Text = "Tài liệu kỹ thuật công ty Scansia Pacific";
+            this.lbTailieukythuat.PrintOnPage += new DevExpress.XtraReports.UI.PrintOnPageEventHandler(this.lbTailieukythuat_PrintOnPage);
             // 
-            // xrPictureBox3
+            // xrImgMoc
             // 
-            this.xrPictureBox3.Dpi = 254F;
-            this.xrPictureBox3.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrPictureBox3.ImageSource"));
-            this.xrPictureBox3.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
-            this.xrPictureBox3.Name = "xrPictureBox3";
-            this.xrPictureBox3.SizeF = new System.Drawing.SizeF(143.9333F, 103.7167F);
-            this.xrPictureBox3.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            this.xrImgMoc.Dpi = 254F;
+            this.xrImgMoc.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "Iif(IsNullOrEmpty([USerDuyet]),false,true)")});
+            this.xrImgMoc.ImageSource = new DevExpress.XtraPrinting.Drawing.ImageSource("img", resources.GetString("xrImgMoc.ImageSource"));
+            this.xrImgMoc.LocationFloat = new DevExpress.Utils.PointFloat(0F, 0F);
+            this.xrImgMoc.Name = "xrImgMoc";
+            this.xrImgMoc.SizeF = new System.Drawing.SizeF(143.9333F, 103.7167F);
+            this.xrImgMoc.Sizing = DevExpress.XtraPrinting.ImageSizeMode.StretchImage;
+            this.xrImgMoc.PrintOnPage += new DevExpress.XtraReports.UI.PrintOnPageEventHandler(this.xrImgMoc_PrintOnPage);
             // 
             // XtraRp_DinhMucSanPham
             // 
@@ -1470,14 +1502,16 @@
         private DevExpress.XtraReports.UI.XRSubreport subSummary;
         private DevExpress.XtraReports.UI.SubBand SubBand3;
         private DevExpress.XtraReports.UI.PageFooterBand PageFooter;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel3;
-        private DevExpress.XtraReports.UI.XRPageInfo xrPageInfo1;
-        private DevExpress.XtraReports.UI.XRLabel xrLabel4;
-        private DevExpress.XtraReports.UI.XRPictureBox xrPictureBox3;
+        private DevExpress.XtraReports.UI.XRLabel lbTailieukythuat;
+        private DevExpress.XtraReports.UI.XRLabel lbdiengiaiphienban;
+        private DevExpress.XtraReports.UI.XRPictureBox xrImgMoc;
         private DevExpress.XtraReports.UI.XRSubreport subSanPham;
         private DevExpress.XtraReports.UI.XRSubreport subFooter;
         private DevExpress.XtraReports.UI.SubBand SubBand4;
         private DevExpress.XtraReports.UI.SubBand SubBand6;
         private DevExpress.XtraReports.UI.SubBand SubBand7;
+        private DevExpress.XtraReports.UI.SubBand SubBand1;
+        private DevExpress.XtraReports.UI.XRSubreport subtrangbia;
+        private DevExpress.XtraReports.UI.XRLabel xrTrangNumber;
     }
 }

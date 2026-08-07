@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System;
 
-namespace APIServerNFC.Api_Report
+namespace APIServerNFC_Report.Api_Report
 {
     public class RemittanceRequest
     {

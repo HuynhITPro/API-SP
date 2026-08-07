@@ -170,7 +170,7 @@
             this.xrPictureBox1,
             this.xrRichText1});
             this.Detail.Dpi = 254F;
-            this.Detail.HeightF = 1065.847F;
+            this.Detail.HeightF = 802F;
             this.Detail.HierarchyPrintOptions.Indent = 50.8F;
             this.Detail.Name = "Detail";
             this.Detail.StylePriority.UseBorderColor = false;
@@ -1088,12 +1088,12 @@
             this.xrCrossBandBox1.Borders = ((DevExpress.XtraPrinting.BorderSide)(((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Top) 
             | DevExpress.XtraPrinting.BorderSide.Right)));
             this.xrCrossBandBox1.Dpi = 254F;
-            this.xrCrossBandBox1.EndBand = this.Detail;
-            this.xrCrossBandBox1.EndPointFloat = new DevExpress.Utils.PointFloat(61.43637F, 1065.847F);
+            this.xrCrossBandBox1.EndBand = this.ReportFooter;
+            this.xrCrossBandBox1.EndPointFloat = new DevExpress.Utils.PointFloat(61.43637F, 0F);
             this.xrCrossBandBox1.Name = "xrCrossBandBox1";
             this.xrCrossBandBox1.StartBand = this.Detail;
             this.xrCrossBandBox1.StartPointFloat = new DevExpress.Utils.PointFloat(61.43637F, 45.97862F);
-            this.xrCrossBandBox1.WidthF = 1920.61F;
+            this.xrCrossBandBox1.WidthF = 1920.609F;
             // 
             // SoTKNo
             // 
@@ -1126,6 +1126,7 @@
             this.ReportFooter.Dpi = 254F;
             this.ReportFooter.HeightF = 350.7105F;
             this.ReportFooter.Name = "ReportFooter";
+            this.ReportFooter.PrintAtBottom = true;
             // 
             // xrLabel1
             // 
@@ -1139,7 +1140,7 @@
             this.xrLabel1.Multiline = true;
             this.xrLabel1.Name = "xrLabel1";
             this.xrLabel1.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
-            this.xrLabel1.SizeF = new System.Drawing.SizeF(46.38721F, 277.4951F);
+            this.xrLabel1.SizeF = new System.Drawing.SizeF(46.38708F, 298.6617F);
             this.xrLabel1.StylePriority.UseBorders = false;
             this.xrLabel1.StylePriority.UseFont = false;
             this.xrLabel1.Text = "xrLabel1";

@@ -13,7 +13,7 @@ namespace APIServerNFC.Model
         public double? DungLuong { get; set; }
         public string Dvt { get; set; }
         public string UserInsert { get; set; }
-
+        public string? ketqua { get; set; }
         public int? SerialRoot { get; set; }
         public string? TableNameRoot { get; set; }
         public string? NoiDungRoot { get; set; }

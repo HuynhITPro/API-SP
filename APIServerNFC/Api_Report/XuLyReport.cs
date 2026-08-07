@@ -1,4 +1,5 @@
-﻿
+﻿using APIServerNFC_Report;
+using APIServerNFC_Report.Api_Report;
 using DevExpress.XtraReports.UI;
 using Newtonsoft.Json;
 using System;
@@ -6,38 +7,37 @@ using System.Collections.Generic;
 using System.Data;
 using System.IO;
 using System.Linq;
-using static APIServerNFC.Api_Report.ClassReportAllcs;
-
-
 
 
 namespace APIServerNFC.Api_Report
 {
     public class XuLyReport
     {
-        ClassProcess prs = new ClassProcess(); 
-        public bool GetReport(GetDataFromSql getDataFromSql,DataTable dtsource,MemoryStream stream) {
+        ClassProcess prs = new ClassProcess();
+        public bool GetReport(GetDataFromSql getDataFromSql, DataTable dtsource, MemoryStream stream)
+        {
+            XtraReport report = new XtraReport();
 
-            var report = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
+
             //if (report == null)
             //    return false;
             //XtraReport report = new XtraReport();
             switch (getDataFromSql.reportname)
             {
                 case "XtraRp_BaoCaoTonKho":
-                    report= new XtraRp_BaoCaoTonKho();
-                   XtraRp_BaoCaoTonKho(report, getDataFromSql, dtsource,stream);
+                    report = new XtraRp_BaoCaoTonKho();
+                    XtraRp_BaoCaoTonKho(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_PhieuNhapKho":
-                    report= new XtraRp_PhieuNhapKho();
+                    report = new XtraRp_PhieuNhapKho();
                     XtraRp_PhieuNhapKho(report, getDataFromSql, dtsource, stream);
                     break;
                 case "Xtra_TheKhoHoaChatTheoMaHang":
-                    report= new Xtra_TheKhoHoaChatTheoMaHang();
+                    report = new Xtra_TheKhoHoaChatTheoMaHang();
                     Xtra_TheKhoHoaChatTheoMaHang(report, getDataFromSql, dtsource, stream);
                     break;
                 case "Xtra_TheKhoTheoMaHang":
-                    report= new Xtra_TheKhoTheoMaHang();
+                    report = new Xtra_TheKhoTheoMaHang();
                     Xtra_TheKhoTheoMaHang(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_BangKeTongHop":
@@ -45,7 +45,7 @@ namespace APIServerNFC.Api_Report
                     XtraRp_BangKeTongHop(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_BangKeTongHop_NCC":
-                 report = new XtraRp_BangKeTongHop_NCC();
+                    report = new XtraRp_BangKeTongHop_NCC();
                     XtraRp_BangKeTongHop_NCC(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_PhieuXuatKho_KhongGia":
@@ -64,7 +64,7 @@ namespace APIServerNFC.Api_Report
                     XtraRp_BienBanGiaoNhanMaster(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_BienBanGiaoNhanMaster_NotPrice":
-                 report = new XtraRp_BienBanGiaoNhanMaster_NotPrice();
+                    report = new XtraRp_BienBanGiaoNhanMaster_NotPrice();
                     XtraRp_BienBanGiaoNhanMaster_NotPrice(report, getDataFromSql, dtsource, stream);
                     break;
                 case "XtraRp_PhieuGiaoNhanNoiBo":
@@ -79,7 +79,7 @@ namespace APIServerNFC.Api_Report
                     //report = new Xtra_InTemMayMoc();
                     XtraRp_GiaoNhanNoiBo_BangKe(report, getDataFromSql, dtsource, stream);
                     break;
-              
+
                 case "Xtra_TheKhoHoaChatFIFO":
                     Xtra_TheKhoHoaChatTheoFIFO(report, getDataFromSql, dtsource, stream);
                     break;
@@ -100,11 +100,25 @@ namespace APIServerNFC.Api_Report
                     XtraRp_DinhMucSanPham(report, getDataFromSql, dtsource, stream);
                     break;
                 default:
-                   if(report!=null)
+
+                    var objxtrareport = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
+                    if (objxtrareport is XtraReport)
                     {
+                        report = (XtraReport)objxtrareport;
                         report.DataSource = dtsource;
                         report.ExportToPdf(stream);
                     }
+
+                    else
+                    {
+                        XtraRp_Err reporterr = new XtraRp_Err();
+                        reporterr.setErr("Lỗi không tìm thấy báo cáo");
+                        report = reporterr;
+                        report.ExportToPdf(stream);
+
+                    }
+
+
                     break;
             }
             return true;
@@ -112,13 +126,14 @@ namespace APIServerNFC.Api_Report
         public bool GetReport(GetDataFromSql getDataFromSql, DataSet dtsource, MemoryStream stream)
         {
 
-            var report = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
+           
+            XtraReport report = new XtraReport();
             //if (report == null)
             //    return false;
             //XtraReport report = new XtraReport();
             switch (getDataFromSql.reportname)
             {
-              
+
                 case "XtraRp_BaoTriReportMayHu":
                     XtraRp_BaoTriReportMayHu(report, getDataFromSql, dtsource, stream);
                     break;
@@ -126,18 +141,32 @@ namespace APIServerNFC.Api_Report
                     report = new XtraRp_PhieuGiaoNhanNoiBo_TonKho();
                     XtraRp_PhieuGiaoNhanNoiBo_TonKho(report, getDataFromSql, dtsource, stream);
                     break;
-               
+                case "XtraRp_PhieuPallet_MainPage":
+                    report = new XtraRp_PhieuPallet_MainPage();
+                    XtraRp_PhieuPallet_MainPage(report, getDataFromSql, dtsource, stream);
+                    break;
                 default:
-                    if (report != null)
+                    var objxtrareport = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
+                    if (objxtrareport is XtraReport)
                     {
+                        report = (XtraReport)objxtrareport;
                         report.DataSource = dtsource;
                         report.ExportToPdf(stream);
+                    }
+
+                    else
+                    {
+                        XtraRp_Err reporterr = new XtraRp_Err();
+                        reporterr.setErr("Lỗi không tìm thấy báo cáo");
+                        report = reporterr;
+                        report.ExportToPdf(stream);
+
                     }
                     break;
             }
             return true;
         }
-        public void XtraRp_BaoCaoTonKho(XtraReport report, GetDataFromSql classReport,DataTable dtsource, MemoryStream stream)
+        public void XtraRp_BaoCaoTonKho(XtraReport report, GetDataFromSql classReport, DataTable dtsource, MemoryStream stream)
         {
             XtraRp_BaoCaoTonKho xtraRp_Bao = (XtraRp_BaoCaoTonKho)report;
             if (!string.IsNullOrEmpty(classReport.dtparameter))
@@ -187,8 +216,8 @@ namespace APIServerNFC.Api_Report
         {
             XtraRp_PhieuXuatKho_KhongGia xtraRp_PhieuNhapKho = (XtraRp_PhieuXuatKho_KhongGia)report;
 
-            
-            if(dtsource.Rows.Count>0)
+
+            if (dtsource.Rows.Count > 0)
             {
                 //CheckTrung mã hàng để in subtong
                 var query = dtsource.AsEnumerable().GroupBy(p => new { MaHang = p.Field<string>("MaHang"), TenHang = p.Field<string>("TenHang") })
@@ -197,7 +226,7 @@ namespace APIServerNFC.Api_Report
                        MaHang = g.Key.MaHang,
                        TenHang = g.Key.TenHang,
                        SLNhap = g.Sum(p => p.Field<decimal>("SLNhap")),
-                       Count=g.Count()
+                       Count = g.Count()
 
                    }).OrderBy(p => p.MaHang).ToList();
                 var checkduplicate = query.Where(p => p.Count > 1).FirstOrDefault();
@@ -215,7 +244,7 @@ namespace APIServerNFC.Api_Report
 
 
             }
-           
+
             xtraRp_PhieuNhapKho.DataSource = dtsource;
             xtraRp_PhieuNhapKho.ExportToPdf(stream);
         }
@@ -255,7 +284,7 @@ namespace APIServerNFC.Api_Report
             xtraRp_PhieuNhapKho.DataSource = dtsource;
             xtraRp_PhieuNhapKho.ExportToPdf(stream);
         }
-        
+
         public void Xtra_TheKhoHoaChatTheoMaHang(XtraReport report, GetDataFromSql classReport, DataTable dtsource, MemoryStream stream)
         {
             string ghichu = "";
@@ -271,7 +300,7 @@ namespace APIServerNFC.Api_Report
                     ghichu += Environment.NewLine + string.Format("{0}", dttmp.Rows[0]["Ngay"].ToString());
                     xtra_TheKhoHoaChatTheoMaHang.setGhiChu(ghichu);
                 }
-                
+
 
             }
             xtra_TheKhoHoaChatTheoMaHang.DataSource = dtsource;
@@ -289,7 +318,7 @@ namespace APIServerNFC.Api_Report
                 if (dttmp.Rows.Count > 0)
                 {
                     ghichu = string.Format("{0}", dttmp.Rows[0]["Ngay"].ToString());
-                  
+
                     //ghichu += Environment.NewLine + string.Format("{0}", dttmp.Rows[0]["Ngay"].ToString());
                     xtra_TheKhoHoaChatTheoMaHang.setGhiChu(ghichu, dttmp.Rows[0]["TenHang"].ToString(), dttmp.Rows[0]["DVT"].ToString());
                 }
@@ -311,7 +340,7 @@ namespace APIServerNFC.Api_Report
                 if (dttmp.Rows.Count > 0)
                 {
                     ghichu += string.Format("{0}", dttmp.Rows[0]["GhiChu"].ToString());
-                   
+
                     xtra_TheKhoHoaChatTheoMaHang.setGhiChu(ghichu);
                 }
 
@@ -425,8 +454,8 @@ namespace APIServerNFC.Api_Report
         public void XtraRp_PhieuGiaoNhanNoiBo_TonKho(XtraReport report, GetDataFromSql classReport, DataSet dtsource, MemoryStream stream)
         {
             string ghichu = "";
-           
-            int countcolumn=dtsource.Tables[0].Columns.Count;
+
+            int countcolumn = dtsource.Tables[0].Columns.Count;
 
             //Xử lý gán dữ liệu mã màu vào từng cột 
             XuLyTonKhoGiaoNhan xuLyTonKhoGiaoNhan = new XuLyTonKhoGiaoNhan();
@@ -439,11 +468,11 @@ namespace APIServerNFC.Api_Report
 
             //}
             //xtraRp_PhieuGiaoNhanNoiBo_TonKho.InitColumn(lstaddfield);
-            var maxmau =  xuLyTonKhoGiaoNhan.querymau
+            var maxmau = xuLyTonKhoGiaoNhan.querymau
                     .Select(p => p.Index)
                     .DefaultIfEmpty(0)
                     .Max();//Lấy số lượng màu của sản phẩm có nhiều màu nhất để tạo cột
-            if (maxmau==0)
+            if (maxmau == 0)
             {
                 XtraRp_PhieuGiaoNhanNoiBo_TonKho_OneColor xtraRp_PhieuGiaoNhanNoiBo_TonKho = new XtraRp_PhieuGiaoNhanNoiBo_TonKho_OneColor();
                 if (!string.IsNullOrEmpty(classReport.dtparameter))
@@ -466,7 +495,7 @@ namespace APIServerNFC.Api_Report
             }
             else
             {
-                XtraRp_PhieuGiaoNhanNoiBo_TonKho xtraRp_PhieuGiaoNhanNoiBo_TonKho =new XtraRp_PhieuGiaoNhanNoiBo_TonKho();
+                XtraRp_PhieuGiaoNhanNoiBo_TonKho xtraRp_PhieuGiaoNhanNoiBo_TonKho = new XtraRp_PhieuGiaoNhanNoiBo_TonKho();
                 if (!string.IsNullOrEmpty(classReport.dtparameter))
                 {
                     DataTable dttmp = JsonConvert.DeserializeObject<DataTable>(classReport.dtparameter);
@@ -484,7 +513,7 @@ namespace APIServerNFC.Api_Report
                 //Xử lý màu
                 //XuLyTonKhoGiaoNhan.querymau.Clear();
                 xtraRp_PhieuGiaoNhanNoiBo_TonKho.ExportToPdf(stream);
-               
+
             }
             xuLyTonKhoGiaoNhan.querymau.Clear();
 
@@ -523,13 +552,13 @@ namespace APIServerNFC.Api_Report
                     //prs.Showreport(xRp_UNCVietComBank);
 
                 }
-               
+
                 //CheckTrung mã hàng để in subtong
             }
 
-            
+
         }
-      
+
         private void XtraRp_BaoTriReportMayHu(XtraReport report, GetDataFromSql classReport, DataSet dtsource, MemoryStream stream)
         {
             XtraRp_BaoTriReportMayHu xtraRp_PhieuNhapKho = (XtraRp_BaoTriReportMayHu)report;
@@ -538,7 +567,7 @@ namespace APIServerNFC.Api_Report
             if (dtsource.Tables.Count > 0)
             {
                 //CheckTrung mã hàng để in subtong
-               
+
                 XRSubreport xrqtitem = xtraRp_PhieuNhapKho.FindControl("xrSubreport1", true) as XRSubreport;
 
 
@@ -565,21 +594,21 @@ namespace APIServerNFC.Api_Report
                 //var queryUNCJson = JsonConvert.DeserializeObject<List<UyNhiemChi_NgoaiTeShow>>(json);
                 string jsonUNC = dtsource.Rows[0]["JsonUNC"].ToString();
 
-                    RemittanceRequest remittanceRequest = JsonConvert.DeserializeObject<RemittanceRequest>(jsonUNC);
-                    //Chỉnh lại thành tiền theo ủy nhiệm chi gốc
-                    //it.Amount.AmountInFigures = Convert.ToDecimal(uyNhiemChiShowcrr.ThanhTien);
-                    //remittanceRequest.CopyFrom(it);
-                    List<RemittanceRequest> lst = new List<RemittanceRequest>();
-                    lst.Add(remittanceRequest);
-                    XtraRp_UNCNgoaiTe xtraRp_UNCNgoaiTe = new XtraRp_UNCNgoaiTe();
-                  
-                    xtraRp_UNCNgoaiTe.SelectedDocumnet = remittanceRequest.SelectedDocumnet;
-                    xtraRp_UNCNgoaiTe.DataSource = lst;
-                    xtraRp_UNCNgoaiTe.ExportToPdf(stream);
-                    lst.Clear();
-                    //remittanceRequest = JsonConvert.DeserializeObject<RemittanceRequest>(queryUNCJson.FirstOrDefault().JsonUNC);
+                RemittanceRequest remittanceRequest = JsonConvert.DeserializeObject<RemittanceRequest>(jsonUNC);
+                //Chỉnh lại thành tiền theo ủy nhiệm chi gốc
+                //it.Amount.AmountInFigures = Convert.ToDecimal(uyNhiemChiShowcrr.ThanhTien);
+                //remittanceRequest.CopyFrom(it);
+                List<RemittanceRequest> lst = new List<RemittanceRequest>();
+                lst.Add(remittanceRequest);
+                XtraRp_UNCNgoaiTe xtraRp_UNCNgoaiTe = new XtraRp_UNCNgoaiTe();
+
+                xtraRp_UNCNgoaiTe.SelectedDocumnet = remittanceRequest.SelectedDocumnet;
+                xtraRp_UNCNgoaiTe.DataSource = lst;
+                xtraRp_UNCNgoaiTe.ExportToPdf(stream);
+                lst.Clear();
+                //remittanceRequest = JsonConvert.DeserializeObject<RemittanceRequest>(queryUNCJson.FirstOrDefault().JsonUNC);
             }
-          
+
 
         }
         private void XtraRp_PhieuNhanDang(XtraReport report, GetDataFromSql classReport, DataTable dtsource, MemoryStream stream)
@@ -587,17 +616,17 @@ namespace APIServerNFC.Api_Report
             XtraRp_PhieuNhanDang xtraRp_PhieuNhapKho = (XtraRp_PhieuNhanDang)report;
             if (dtsource.Rows.Count > 0)
             {
-                
+
                 //CheckTrung mã hàng để in subtong
                 string json = "";
                 var queryJson = dtsource.AsEnumerable().Where(p => p["Json"] != DBNull.Value).FirstOrDefault();
-                if(queryJson!=null)
+                if (queryJson != null)
                 {
                     json = queryJson["Json"].ToString();
                 }
 
-               
-                
+
+
                 XRSubreport xrqtitem = xtraRp_PhieuNhapKho.FindControl("xrSubreport1", true) as XRSubreport;
                 //Tạo 1 Parameter MaChiTietInput để trong XtraRp_ChiTietItem để binding MaChiTiet vào
                 xrqtitem.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("MaChiTietInput", null, "MaChiTiet"));
@@ -605,11 +634,11 @@ namespace APIServerNFC.Api_Report
                 {
 
                     DataTable dtitem = JsonConvert.DeserializeObject<DataTable>(json);
-                    
+
                     XtraRp_ChiTietItem xtraRp_BaoTri_ItemHeader = (XtraRp_ChiTietItem)xrqtitem.ReportSource;
                     xtraRp_BaoTri_ItemHeader.FilterString = "[MaCT] = ?MaChiTietInput";//Binding vào subreport
                     xtraRp_BaoTri_ItemHeader.DataSource = dtitem;
-                   
+
                 }
                 else
                 {
@@ -649,7 +678,7 @@ namespace APIServerNFC.Api_Report
                     var queryMaCT = dtsource.Select(string.Format("MaChiTiet='{0}'", it.Field<string>("MaChiTiet")));
                     foreach (DataRow row2 in queryMaCT)
                     {
-                        if(row2["ImageChiTiet"]==DBNull.Value)
+                        if (row2["ImageChiTiet"] == DBNull.Value)
                             row2["ImageChiTiet"] = it["ImageChiTiet"];
                     }
 
@@ -704,13 +733,13 @@ namespace APIServerNFC.Api_Report
                         }
                         else
                             rp_NvlNhapXuat_ChiPhiKhac.DataSource = lstchiphikhac;
-                       var querythanhtien = lstchiphikhac.Where(p => p.TypeName == "ThanhTienHoaDon").FirstOrDefault();
+                        var querythanhtien = lstchiphikhac.Where(p => p.TypeName == "ThanhTienHoaDon").FirstOrDefault();
 
                         decimal? thanhtien = 0;
                         string bangchu = "";
                         if (querythanhtien != null)
                         {
-                            if (querythanhtien.ThanhTien !=null)
+                            if (querythanhtien.ThanhTien != null)
                             {
                                 thanhtien = querythanhtien.ThanhTien;
                                 bangchu = string.Format("{0} đồng", prs.docsothapphan(Convert.ToDouble(thanhtien)));
@@ -730,9 +759,9 @@ namespace APIServerNFC.Api_Report
 
                         rp_NvlNhapXuat_ChiPhiKhac.setSoTien(thanhtien, bangchu);
 
-                       // rp_NvlNhapXuat_ChiPhiKhac.DataSource = lstchiphikhac;
+                        // rp_NvlNhapXuat_ChiPhiKhac.DataSource = lstchiphikhac;
 
-                       // XtraRp_BienBanGiaoNhan_BenNhan rp_BienBanGiaoNhan_BenNhan = (XtraRp_BienBanGiaoNhan_BenNhan)xrqtitembennhan.ReportSource;
+                        // XtraRp_BienBanGiaoNhan_BenNhan rp_BienBanGiaoNhan_BenNhan = (XtraRp_BienBanGiaoNhan_BenNhan)xrqtitembennhan.ReportSource;
 
                         if (!string.IsNullOrEmpty(classReport.dtparameter))
                         {
@@ -922,18 +951,115 @@ namespace APIServerNFC.Api_Report
 
             }
         }
-       
+        public void XtraRp_PhieuPallet_MainPage(XtraReport report, GetDataFromSql classReport, DataSet dssource, MemoryStream stream)
+        {
+            using (XtraRp_PhieuPallet_MainPage xtraRp_PhieuPallet_MainPage = (XtraRp_PhieuPallet_MainPage)report)
+            {
+                try
+                {
+                    DataTable dttrangbia = dssource.Tables[0];
+                    DataTable dttheodoithaydoi = dssource.Tables[1];
+                    DataTable dtmucluc = dssource.Tables[2];
+                    DataTable dtnoidung = dssource.Tables[3];
+
+                    XRSubreport xrtrangbia = xtraRp_PhieuPallet_MainPage.FindControl("xrSubreport_TrangBia", true) as XRSubreport;
+                    XtraRp_PhieuPallet_TrangBia rp_trangbia = (XtraRp_PhieuPallet_TrangBia)xrtrangbia.ReportSource;
+
+                    XRSubreport xrbangtheodoi = xtraRp_PhieuPallet_MainPage.FindControl("xrSubreport_TheoDoiThayDoi", true) as XRSubreport;
+                    XtraRp_PhieuPallet_BangTheoDoi rp_bangtheodoi = (XtraRp_PhieuPallet_BangTheoDoi)xrbangtheodoi.ReportSource;
+
+                    XRSubreport xrmucluc = xtraRp_PhieuPallet_MainPage.FindControl("xrSubreport_MucLuc", true) as XRSubreport;
+                    XtraRp_PhieuPallet_MucLuc rp_mucluc = (XtraRp_PhieuPallet_MucLuc)xrmucluc.ReportSource;
+
+
+                    XRSubreport xrdetail = xtraRp_PhieuPallet_MainPage.FindControl("xrSubreport_DetailNoiDung", true) as XRSubreport;
+                    XtraRp_PhieuPallet_DetailNoiDung rp_detailmoidung = (XtraRp_PhieuPallet_DetailNoiDung)xrdetail.ReportSource;
+
+                    xrdetail.ParameterBindings.Add(new DevExpress.XtraReports.UI.ParameterBinding("MaCTInput", null, "MaCT"));
+                    rp_detailmoidung.FilterString = "[MaCT] = ?MaCTInput";//Binding vào subreport
+
+
+
+
+                    //Tạo 1 Parameter MaChiTietInput để trong XtraRp_ChiTietItem để binding MaChiTiet vào
+                    if (!string.IsNullOrEmpty(classReport.jsondata))
+                    {
+                        PrintOptions printOptions = JsonConvert.DeserializeObject<PrintOptions>(classReport.jsondata);
+                        xtraRp_PhieuPallet_MainPage.setPrintOptions(printOptions);
+                        //Xử lý để ẩn ưu tiên theo option này, vì bên trong data cũng có 2 biến để visible ảnh và quy trình
+                        //Ẩn bản vẽ tổng thể
+                        if (printOptions.BanVeTongThe == false)
+                        {
+                            foreach (DataRow row in dtmucluc.Rows)
+                            {
+                                if (row["MaCT"] == DBNull.Value)
+                                {
+                                    row["Visible"] = false;
+                                }
+                            }
+                        }
+                        if (printOptions.BanVeChiTiet == false)
+                        {
+                            foreach (DataRow row in dtmucluc.Rows)
+                            {
+                                if (row["MaCT"] != DBNull.Value)
+                                {
+                                    row["Visible"] = 0;
+                                }
+                            }
+                        }
+                        if (printOptions.DienGiaiQuyTrinh == false)
+                        {
+                            foreach (DataRow row in dtmucluc.Rows)
+                            {
+                                if (row["MaCT"] != DBNull.Value)
+                                {
+                                    row["VisibleQuyTrinh"] = 0;
+                                }
+                            }
+                        }
+                    }
+
+
+                    rp_trangbia.DataSource = dttrangbia;
+                    rp_bangtheodoi.DataSource = dttheodoithaydoi;
+                    rp_mucluc.DataSource = dtmucluc;
+                    rp_detailmoidung.DataSource = dtnoidung;
+
+                    xtraRp_PhieuPallet_MainPage.DataSource = dtmucluc;
+                    xtraRp_PhieuPallet_MainPage.ExportToPdf(stream);
+                    dtmucluc.Dispose();
+                    dtnoidung.Dispose();
+                    dttrangbia.Dispose();
+                    dttheodoithaydoi.Dispose();
+                    dssource.Dispose();
+
+
+                }
+                catch (Exception ex)
+                {
+                    Err("Lỗi:" + ex.Message, stream);
+                }
+
+
+            }
+        }
         public void XtraRp_DinhMucSanPham(XtraReport report, GetDataFromSql classReport, DataTable dtsource, MemoryStream stream)
         {
             XtraRp_DinhMucSanPham xtraRp_DinhMucSanPham = (XtraRp_DinhMucSanPham)report;
             string json = dtsource.Rows[0]["jsonout"].ToString();
 
-            CustomRootDinhMuc customRootDinhMuc= JsonConvert.DeserializeObject<CustomRootDinhMuc>(json);
-            
+            CustomRootDinhMuc customRootDinhMuc = JsonConvert.DeserializeObject<CustomRootDinhMuc>(json);
+
+
+            XRSubreport subtrangbia = xtraRp_DinhMucSanPham.FindControl("subtrangbia", true) as XRSubreport;
+            XtraRp_DinhMucTrangBia rptrangbia = (XtraRp_DinhMucTrangBia)subtrangbia.ReportSource;
+            rptrangbia.DataSource = customRootDinhMuc.lstsanpham;
+
             XRSubreport subphuluc = xtraRp_DinhMucSanPham.FindControl("subPhuLuc", true) as XRSubreport;
             XtraRp_DinhMuc_PhuLuc rp_DinhMuc_PhuLuc = (XtraRp_DinhMuc_PhuLuc)subphuluc.ReportSource;
-            rp_DinhMuc_PhuLuc.DataSource= customRootDinhMuc.lstphuluc;
-
+            rp_DinhMuc_PhuLuc.DataSource = customRootDinhMuc.lstphuluc;
+            xtraRp_DinhMucSanPham.ShowPhuPhuc(customRootDinhMuc.lstphuluc.Any());
             XRSubreport subSanPham = xtraRp_DinhMucSanPham.FindControl("subSanPham", true) as XRSubreport;
             XtraRp_DinhMuc_SanPhamHeader xtraRp_DinhMuc_SanPhamHeader = (XtraRp_DinhMuc_SanPhamHeader)subSanPham.ReportSource;
             xtraRp_DinhMuc_SanPhamHeader.DataSource = customRootDinhMuc.lstsanpham;

@@ -1,6 +1,6 @@
 ﻿using APIServerNFC.Api_Report;
-using DocumentFormat.OpenXml.Office2010.Excel;
-using DocumentFormat.OpenXml.Spreadsheet;
+
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
@@ -14,9 +14,9 @@ using System.Data;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
-using System.Net.Http.Headers;
+
 using System.Threading.Tasks;
-using static System.Net.WebRequestMethods;
+
 
 
 
@@ -778,6 +778,85 @@ namespace APIServerNFC.API_Admin
             }
         }
 
+
+        [HttpPost("Uploadfilewithreturn")]
+        public async Task<IActionResult> Uploadfilewithreturnlist(IFormFile file, [FromForm] string foldername, [FromForm] string filehosojson)
+        {
+            Model.FileHoSoAPI fileHoSo = JsonConvert.DeserializeObject<Model.FileHoSoAPI>(filehosojson);
+            try
+            {
+                if (file == null || file.Length == 0)
+                {
+                    return new JsonResult("No file uploaded");
+                }
+                var pathforlder = Path.Combine("SupplierPublic/document/", foldername);
+                if (!Directory.Exists(pathforlder))
+                {
+                    Directory.CreateDirectory(pathforlder);
+                }
+
+                //Tạo tên file riêng để tránh bị trùng
+                if (fileHoSo == null)
+                {
+                    return new JsonResult("Class File API bị NULL ");
+                }
+                if (fileHoSo.TableNameRoot == null || fileHoSo.NoiDungRoot == null || fileHoSo.SerialRoot == null)
+                {
+                    return new JsonResult("TableNameRoot hoặc  NoiDungRoot  hoặc SerialRoot không được NULL");
+                }
+                string filenamehost = prs.RandomString(20) + Path.GetExtension(file.FileName);
+                fileHoSo.UrlFile = "document/" + foldername + "/" + filenamehost;
+
+                string filepath = fileHoSo.UrlFile;
+
+                var path = Path.Combine(Directory.GetCurrentDirectory(), "SupplierPublic/" + fileHoSo.UrlFile);
+
+                SqlConnection sqlConnection = prs.Connect();
+                sqlConnection.Open();
+                using (var stream = new FileStream(path, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+                SqlCommand sqlCommand = new SqlCommand("DBMaster.dbo.FileHoSoAPI_Insert", sqlConnection);
+                sqlCommand.CommandType = System.Data.CommandType.StoredProcedure;
+
+                sqlCommand.Parameters.AddWithValue("@TableName", fileHoSo.TableName);
+                sqlCommand.Parameters.AddWithValue("@TenFile", fileHoSo.TenFile);
+                sqlCommand.Parameters.AddWithValue("@UrlFile", fileHoSo.UrlFile);
+                sqlCommand.Parameters.AddWithValue("@DienGiai", fileHoSo.DienGiai);
+                sqlCommand.Parameters.AddWithValue("@DungLuong", (fileHoSo.DungLuong == null) ? 0 : Math.Round(fileHoSo.DungLuong.Value, 4));
+                sqlCommand.Parameters.AddWithValue("@DVT", "MB");
+                sqlCommand.Parameters.AddWithValue("@UserInsert", fileHoSo.UserInsert);
+                sqlCommand.Parameters.AddWithValue("@SerialLink", fileHoSo.SerialLink);
+
+                sqlCommand.Parameters.AddWithValue("@SerialRoot", fileHoSo.SerialRoot);
+                sqlCommand.Parameters.AddWithValue("@TableNameRoot", fileHoSo.TableNameRoot);
+                sqlCommand.Parameters.AddWithValue("@NoiDungRoot", fileHoSo.NoiDungRoot);
+
+                DataTable dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);// sqlCommand.ExecuteNonQuery();
+                sqlCommand.Parameters.Clear();
+                sqlCommand.Dispose();
+                //StaticClassMethod.SaveFileHoSo(fileHoSo, sqlConnection);
+                sqlConnection.Close();
+                if (dt.Rows.Count > 0)
+                {
+                    fileHoSo.ketqua = "OK";
+                    fileHoSo.Serial = dt.Rows[0].SafeField<int>("Serial");
+                }
+                else
+                {
+                    fileHoSo.ketqua = "Lỗi lưu file ";
+
+                }
+
+                return new JsonResult(fileHoSo);
+            }
+            catch (Exception ex)
+            {
+                fileHoSo.ketqua = ex.Message;
+                return new JsonResult(fileHoSo);
+            }
+        }
         [HttpPost("UploadImgAvatar")]
         public async Task<IActionResult> UploadImgAvatar(IFormFile file, [FromForm] string foldername, [FromForm] string filehosojson)
         {
@@ -1042,7 +1121,8 @@ namespace APIServerNFC.API_Admin
         private readonly IMemoryCache _cache;
         private readonly IHttpClientFactory _httpClientFactory;
 
-       
+      
+
 
         [HttpGet("proxy-image")]
         public async Task<IActionResult> ProxyImage([FromQuery] string url)
@@ -1055,37 +1135,7 @@ namespace APIServerNFC.API_Admin
             return File(bytes, "image/jpeg");
         }
 
-
-        [HttpPost("zk")]
-        public async Task<IActionResult> Receive()
-        {
-            using var reader = new StreamReader(Request.Body);
-            var body = await reader.ReadToEndAsync();
-            Console.WriteLine("Received from ZKTeco: " + body);
-            await using (SqlConnection sqlConnection = prs.Connect())
-            {
-                sqlConnection.Open();
-                SqlCommand sqlCommand = new SqlCommand();
-                sqlCommand.Connection = sqlConnection;
-                try
-                {
-                    string s = $"Log nhé {body}";
-                    sqlCommand.CommandText = string.Format(@"INSERT INTO [test].[dbo].[dbtest]([Test])VALUES(N'{0}')", s);
-                    sqlCommand.Connection = sqlConnection;
-                    sqlCommand.ExecuteNonQuery();
-                    sqlConnection.Close();
-                    sqlCommand.Parameters.Clear();
-                    sqlCommand.Dispose();
-
-
-                }
-                catch (Exception ex)
-                {
-                    return new JsonResult("Lỗi: " + ex.Message); //string s = ex.Message;
-                }
-            }
-            return Ok("OK");
-        }
+       
 
         public class AttendanceModel
         {

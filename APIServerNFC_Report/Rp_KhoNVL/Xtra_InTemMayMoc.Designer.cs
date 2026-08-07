@@ -213,7 +213,7 @@
             // 
             // objectDataSource1
             // 
-            this.objectDataSource1.DataSource = typeof(global::APIServerNFC.ClassReport);
+          
             this.objectDataSource1.Name = "objectDataSource1";
             // 
             // xrTableRow5

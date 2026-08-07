@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraPrinting.Native;
+﻿using APIServerNFC_Report.Api_Report;
+using DevExpress.XtraPrinting.Native;
 using DevExpress.XtraReports.UI;
 using System;
 using System.Collections;

@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraReports.UI;
+﻿using APIServerNFC_Report;
+using DevExpress.XtraReports.UI;
 using Newtonsoft.Json;
 using System;
 using System.Collections;
@@ -8,9 +9,9 @@ using System.Drawing;
 
 namespace APIServerNFC.Api_Report
 {
-    public partial class XtraRp_BienBanGiaoNhanMaster : DevExpress.XtraReports.UI.XtraReport
+    public partial class XtraRp_BienBanGiaoNhanMaster_NotPrice : DevExpress.XtraReports.UI.XtraReport
     {
-        public XtraRp_BienBanGiaoNhanMaster()
+        public XtraRp_BienBanGiaoNhanMaster_NotPrice()
         {
             InitializeComponent();
            
@@ -18,11 +19,11 @@ namespace APIServerNFC.Api_Report
             this.xrSubreport1.ReportSource = new Api_Report.XtraRp_BienBanGiaoNhan_BenGiao();
             this.xrSubreport3.ReportSource = new Api_Report.XtraRp_NvlNhapXuat_ChiPhiKhac();
         }
-        public void XuLyHeader(string? JsonHeader)
+        public void XuLyHeader(string? _jsonHeader)
         {
-            if (JsonHeader == null)
+            if (_jsonHeader == null)
                 return;
-            var Listheader = JsonConvert.DeserializeObject<JsonHeader>(JsonHeader);
+            var Listheader = JsonConvert.DeserializeObject<JsonHeader>(_jsonHeader);
             if (Listheader == null)
             {
                 return;
@@ -45,12 +46,12 @@ namespace APIServerNFC.Api_Report
             //    xrNgayHieuLuc.Text = string.Format("Ngày HL: {0}", Listheader.NgayHieuLuc.Value.ToString("dd/MM/yy"));
             //}
         }
-        public void XuLyFooter(string? JsonFooter)
+        public void XuLyFooter(string? _jsonFooter)
         {
             
-            if (JsonFooter == null)
+            if (_jsonFooter == null)
                 return;
-            var Listfooter = JsonConvert.DeserializeObject<List<JsonFooter>>(JsonFooter);
+            var Listfooter = JsonConvert.DeserializeObject<List<JsonFooter>>(_jsonFooter);
             if (Listfooter == null)
             {
                 return;

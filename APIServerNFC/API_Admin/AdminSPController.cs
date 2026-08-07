@@ -1,4 +1,5 @@
 ﻿using APIServerNFC.Api_Report;
+using APIServerNFC_Report;
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -685,11 +686,37 @@ namespace APIServerNFC.API_Admin
                 //var pathBuilt = Path.Combine(Directory.GetCurrentDirectory(), "SupplierPublic", "NFC/Document/ImgFile");
                 DateTime now = DateTime.Now;
                 Model.FileHoSo fileHoSo = JsonConvert.DeserializeObject<Model.FileHoSo>(json);
-                SqlConnection sqlConnection = prs.Connect();
+                SqlConnection sqlConnection = prs.ConnectSP();
                 sqlConnection.Open();
                 string ketqua = "lỗi xóa file";
-                ketqua = StaticClassMethod.DeleteFile(fileHoSo, sqlConnection);
+                //ketqua = StaticClassMethod.DeleteFile(fileHoSo, sqlConnection);
+                SqlCommand sqlCommand = new SqlCommand("DBMaster.dbo.FileHoSo_Delete", sqlConnection);
+                sqlCommand.CommandType = System.Data.CommandType.StoredProcedure;
+                SqlTransaction sqlTransaction = sqlConnection.BeginTransaction();
+                sqlCommand.Transaction = sqlTransaction;
+                try
+                {
+                    sqlCommand.Parameters.AddWithValue("@Serial", fileHoSo.Serial);
+                    sqlCommand.ExecuteNonQuery();
+                    var pathBuilt = Path.Combine(Directory.GetCurrentDirectory(), "SupplierPublic/", fileHoSo.UrlFile);
+                    FileInfo file = new FileInfo(pathBuilt);
+                    if (file.Exists)//check file exsit or not  
+                    {
+                        file.Delete();
 
+                    }
+                    //App_ClassDefine.ClassProcess.DeleteFileishost(Path.Combine(Model.ModelAdmin.pathhostfile, fileHoSo.UrlFile));
+                    sqlTransaction.Commit();
+                    sqlCommand.Dispose();
+                    sqlTransaction.Dispose();
+                    return new JsonResult("OK");
+                }
+                catch (Exception ex)
+                {
+                    sqlTransaction.Rollback();
+                    sqlTransaction.Dispose();
+                    return new JsonResult(ex.Message);
+                }
                 sqlConnection.Close();
 
 
@@ -735,13 +762,13 @@ namespace APIServerNFC.API_Admin
 
                 var path = Path.Combine(Directory.GetCurrentDirectory(), "SupplierPublic/" + fileHoSo.UrlFile);
 
-                SqlConnection sqlConnection = prs.Connect();
+                SqlConnection sqlConnection = prs.ConnectSP();
                 sqlConnection.Open();
                 using (var stream = new FileStream(path, FileMode.Create))
                 {
                     await file.CopyToAsync(stream);
                 }
-                SqlCommand sqlCommand = new SqlCommand("FileHoSoAPI_Insert", sqlConnection);
+                SqlCommand sqlCommand = new SqlCommand("DBMaster.dbo.FileHoSoAPI_Insert", sqlConnection);
                 sqlCommand.CommandType = System.Data.CommandType.StoredProcedure;
 
                 sqlCommand.Parameters.AddWithValue("@TableName", fileHoSo.TableName);
@@ -770,6 +797,84 @@ namespace APIServerNFC.API_Admin
             }
         }
 
+        [HttpPost("Uploadfilewithreturn")]
+        public async Task<IActionResult> Uploadfilewithreturnlist(IFormFile file, [FromForm] string foldername, [FromForm] string filehosojson)
+        {
+            Model.FileHoSoAPI fileHoSo = JsonConvert.DeserializeObject<Model.FileHoSoAPI>(filehosojson);
+            try
+            {
+                if (file == null || file.Length == 0)
+                {
+                    return new JsonResult("No file uploaded");
+                }
+                var pathforlder = Path.Combine("SupplierPublic/document/", foldername);
+                if (!Directory.Exists(pathforlder))
+                {
+                    Directory.CreateDirectory(pathforlder);
+                }
+               
+                //Tạo tên file riêng để tránh bị trùng
+                if (fileHoSo == null)
+                {
+                    return new JsonResult("Class File API bị NULL ");
+                }
+                if (fileHoSo.TableNameRoot == null || fileHoSo.NoiDungRoot == null || fileHoSo.SerialRoot == null)
+                {
+                    return new JsonResult("TableNameRoot hoặc  NoiDungRoot  hoặc SerialRoot không được NULL");
+                }
+                string filenamehost = prs.RandomString(20) + Path.GetExtension(file.FileName);
+                fileHoSo.UrlFile = "document/" + foldername + "/" + filenamehost;
+
+                string filepath = fileHoSo.UrlFile;
+
+                var path = Path.Combine(Directory.GetCurrentDirectory(), "SupplierPublic/" + fileHoSo.UrlFile);
+
+                SqlConnection sqlConnection = prs.ConnectSP();
+                sqlConnection.Open();
+                using (var stream = new FileStream(path, FileMode.Create))
+                {
+                    await file.CopyToAsync(stream);
+                }
+                SqlCommand sqlCommand = new SqlCommand("DBMaster.dbo.FileHoSoAPI_Insert", sqlConnection);
+                sqlCommand.CommandType = System.Data.CommandType.StoredProcedure;
+
+                sqlCommand.Parameters.AddWithValue("@TableName", fileHoSo.TableName);
+                sqlCommand.Parameters.AddWithValue("@TenFile", fileHoSo.TenFile);
+                sqlCommand.Parameters.AddWithValue("@UrlFile", fileHoSo.UrlFile);
+                sqlCommand.Parameters.AddWithValue("@DienGiai", fileHoSo.DienGiai);
+                sqlCommand.Parameters.AddWithValue("@DungLuong", (fileHoSo.DungLuong == null) ? 0 : Math.Round(fileHoSo.DungLuong.Value, 4));
+                sqlCommand.Parameters.AddWithValue("@DVT", "MB");
+                sqlCommand.Parameters.AddWithValue("@UserInsert", fileHoSo.UserInsert);
+                sqlCommand.Parameters.AddWithValue("@SerialLink", fileHoSo.SerialLink);
+
+                sqlCommand.Parameters.AddWithValue("@SerialRoot", fileHoSo.SerialRoot);
+                sqlCommand.Parameters.AddWithValue("@TableNameRoot", fileHoSo.TableNameRoot);
+                sqlCommand.Parameters.AddWithValue("@NoiDungRoot", fileHoSo.NoiDungRoot);
+
+                DataTable dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);// sqlCommand.ExecuteNonQuery();
+                sqlCommand.Parameters.Clear();
+                sqlCommand.Dispose();
+                //StaticClassMethod.SaveFileHoSo(fileHoSo, sqlConnection);
+                sqlConnection.Close();
+                if(dt.Rows.Count>0)
+                {
+                    fileHoSo.ketqua = "OK";
+                    fileHoSo.Serial =dt.Rows[0].SafeField<int>("Serial");
+                }
+                else
+                {
+                    fileHoSo.ketqua = "Lỗi lưu file ";
+
+                }
+                
+                return new JsonResult(fileHoSo);
+            }
+            catch (Exception ex)
+            {
+                fileHoSo.ketqua = ex.Message;
+                return new JsonResult(fileHoSo);
+            }
+        }
         [HttpPost("GetBase64Image")]
         public async Task<IActionResult> GetBase64Image(string pathimg)
         {

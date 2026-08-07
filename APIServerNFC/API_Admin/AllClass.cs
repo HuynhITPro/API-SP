@@ -47,7 +47,7 @@ namespace APIServerNFC
         // ----- Khóa cây (không có trong grid gốc, cần bổ sung để dùng DxGrid TreeView) -----
         public Guid Id { get; set; } = Guid.NewGuid();
 
-        
+
         public string STTIndex { get; set; } = ""; // STT phân cấp (STT1.1, STT1.2, STT1.2.1, ...)
         public string MaCT { get; set; } = "";
         public string MaSP { get; set; } = "";     // ẩn (Visible=false trong bản gốc)
@@ -58,6 +58,7 @@ namespace APIServerNFC
         public double? SoLuongCT { get; set; }
         public double? SoLuongCTMax { get; set; }
         public string LoaiGo { get; set; } = "";
+        public string UserDuyet { get; set; } = "";
         public int? LanSuaDoi { get; set; }
         private string _nhom { get; set; }
 
@@ -510,15 +511,17 @@ namespace APIServerNFC
     public class CustomRootDinhMuc
     {
         // Bind "Table" in JSON to "RequestList"
-     
+
         public List<ChiTietDinhMucRowModel> lstdata { get; set; }
 
         // Bind "Table1" in JSON to "SimpleRequestList"
-     
+
         public List<PhuLucDinhMuc> lstphuluc { get; set; }
-     
+
         public List<SanPhamDinhMucModel> lstsanpham { get; set; }
- 
+
         public List<TongHopLoaiGo> lstTongHopLoaiGo { get; set; }
     }
+
 }
+    

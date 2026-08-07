@@ -37,19 +37,49 @@ namespace APIServerNFC
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "APIServerNFC", Version = "v1" });
             });
             //Thêm vào để chạy cho host demo,
+            //services.AddCors(policy =>
+            //{
+            //    policy.AddPolicy("AllowSpecificOrigin", opt => opt
+            //    .WithOrigins("https://localhost:44352", "http://113.161.144.105:9736", "http://localhost:44490", "http://scansia.ddns.net", "https://localhost:2222", "http://localhost:2221", "https://scansia.ddns.net")
+            //        .AllowAnyHeader()
+            //        .AllowAnyMethod()
+            //        .AllowCredentials()
+            //        );
+            //});
             services.AddCors(policy =>
             {
                 policy.AddPolicy("AllowSpecificOrigin", opt => opt
-                .WithOrigins("https://localhost:44352", "http://113.161.144.105:9736", "http://localhost:44490", "http://scansia.ddns.net", "https://scansia.ddns.net")
+                    .SetIsOriginAllowed(origin =>
+                    {
+                        if (string.IsNullOrEmpty(origin)) return false;
+
+                        var uri = new Uri(origin);
+                        var host = uri.Host;
+
+                        // Cho phép localhost với bất kỳ port nào
+                        if (host == "localhost" || host == "127.0.0.1") return true;
+
+                        // Cho phép mọi IP trong dải mạng LAN 192.168.x.x
+                        if (host.StartsWith("192.168.")) return true;
+
+                        // Cho phép domain cố định (production/ddns)
+                        if (host == "scansia.ddns.net") return true;
+
+                        // Cho phép IP cố định khác nếu cần
+                        if (host == "113.161.144.105") return true;
+
+                        return false;
+                    })
                     .AllowAnyHeader()
                     .AllowAnyMethod()
                     .AllowCredentials()
-                    );
+                );
             });
             services.AddScoped<FcmSender>();
             services.AddSingleton<ICommandHandler, CommandHandler>();
             services.AddSingleton<MqttService>();
             services.AddHostedService<MqttServiceBackground>();
+            services.AddMemoryCache(opt => opt.SizeLimit = 200 * 1024 * 1024); // 200MB
             //Khởi tạo khi Host được bật và chạy trong suốt quá trình hoạt động của Host
             #region API chính không dùng timer, cái này để cấu hình cho API phụ
 
@@ -113,8 +143,8 @@ namespace APIServerNFC
                 app.UseSwagger();
                 app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "APIServerNFC v1"));
             }
-
-            app.UseHttpsRedirection();
+            else
+                app.UseHttpsRedirection();
             app.UseRouting();
             //Thêm vào để chạy cho host demo
             app.UseCors("AllowSpecificOrigin");
