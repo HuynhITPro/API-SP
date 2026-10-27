@@ -1204,8 +1204,16 @@ namespace APIServerNFC.API_Admin
                 inPhieuJson.ketqua = "OK";
                 inPhieuJson.dtsource = dt;
                 inPhieuJson.id = id;
-                inPhieuJson.topic = topic;
-               
+                if (topic.StartsWith("printserver/"))
+                {
+                    inPhieuJson.topic = "printserver";
+                    inPhieuJson.printid = topic.Replace("printserver/", "");
+                }
+                else
+                {
+                    inPhieuJson.topic = topic;
+                }
+
                 string jsonoutputprint = JsonConvert.SerializeObject(inPhieuJson);
                 JsonMsgAndroid jsonMsgAndroid = new JsonMsgAndroid();
                 jsonMsgAndroid.typemsg = "print";
@@ -1213,7 +1221,7 @@ namespace APIServerNFC.API_Admin
 
                 if (inPhieuJson.topic != null)
                 {
-                    await _hubContext.Clients.Group(topic).SendAsync("ReceiveMessage", jsonMsgAndroid.ToJson());
+                    await _hubContext.Clients.Group(inPhieuJson.topic).SendAsync("ReceiveMessage", jsonMsgAndroid.ToJson());
                 }
             }
             catch (Exception ex)

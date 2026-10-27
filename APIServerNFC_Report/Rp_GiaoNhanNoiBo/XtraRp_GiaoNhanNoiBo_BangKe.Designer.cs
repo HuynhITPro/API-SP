@@ -212,7 +212,6 @@
             this.xrTableCell18.StylePriority.UseTextAlignment = false;
             this.xrTableCell18.Text = "xrTableCell18";
             this.xrTableCell18.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            this.xrTableCell18.TextFormatString = "{0:#,#}";
             this.xrTableCell18.Weight = 0.62705108535943554D;
             // 
             // xrTableCell24
@@ -847,7 +846,7 @@
             this.xrTableCell31.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
             this.xrTableCell31.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "sumSum([SoKhoiGiao])")});
-            this.xrTableCell31.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTableCell31.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTableCell31.Multiline = true;
             this.xrTableCell31.Name = "xrTableCell31";
             this.xrTableCell31.StylePriority.UseBorders = false;
@@ -858,7 +857,7 @@
             this.xrTableCell31.Text = "xrTableCell31";
             this.xrTableCell31.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCell31.TextFormatString = "{0:#,0.###;-#,0.###;#}";
-            this.xrTableCell31.Weight = 0.33759087849270075D;
+            this.xrTableCell31.Weight = 0.377954510986208D;
             // 
             // xrTableCell40
             // 
@@ -876,7 +875,7 @@
             this.xrTableCell40.Text = "xrTableCell40";
             this.xrTableCell40.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCell40.TextFormatString = "{0:#,0.###;-#,0.###;#}";
-            this.xrTableCell40.Weight = 0.25144555369332461D;
+            this.xrTableCell40.Weight = 0.21108192119981736D;
             // 
             // xrTableCell32
             // 
@@ -938,7 +937,7 @@
             this.xrTableCell28.Borders = DevExpress.XtraPrinting.BorderSide.Bottom;
             this.xrTableCell28.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "sumSum([SoKhoiGiao])")});
-            this.xrTableCell28.Font = new DevExpress.Drawing.DXFont("Times New Roman", 12F, DevExpress.Drawing.DXFontStyle.Bold);
+            this.xrTableCell28.Font = new DevExpress.Drawing.DXFont("Times New Roman", 11F, DevExpress.Drawing.DXFontStyle.Bold);
             this.xrTableCell28.Multiline = true;
             this.xrTableCell28.Name = "xrTableCell28";
             this.xrTableCell28.StylePriority.UseBackColor = false;
@@ -950,7 +949,7 @@
             this.xrTableCell28.Text = "xrTableCell28";
             this.xrTableCell28.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCell28.TextFormatString = "{0:#,0.###;-#,0.###;#}";
-            this.xrTableCell28.Weight = 0.77391234269820086D;
+            this.xrTableCell28.Weight = 0.81427585264474833D;
             // 
             // xrTableCell39
             // 
@@ -970,7 +969,7 @@
             this.xrTableCell39.Text = "xrTableCell39";
             this.xrTableCell39.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
             this.xrTableCell39.TextFormatString = "{0:#,0.###;-#,0.###;#}";
-            this.xrTableCell39.Weight = 0.25144565928808604D;
+            this.xrTableCell39.Weight = 0.21108214934153857D;
             // 
             // xrTableCell29
             // 

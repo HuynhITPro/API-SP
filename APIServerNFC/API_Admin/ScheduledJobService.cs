@@ -40,15 +40,19 @@ namespace APIServerNFC.API_Admin
             int minute = dateTime.Minute;
             try
             {
-                Console.WriteLine("Scheduled job executed at: " + dateTime.ToString("yyyy-MM-dd HH:mm:ss"));
+                //Console.WriteLine("Scheduled job executed at: " + dateTime.ToString("yyyy-MM-dd HH:mm:ss"));
                 if(_mqttService._mqttClient.IsConnected)
                 {
-                    Console.WriteLine("MQTT đang connected");
+                   // Console.WriteLine("MQTT đang connected");
                 }
                
                 if (minute % 2 == 0)// Every 2 minutes
                 {
                    _= _mqttService.ReconnectAsync();
+
+                    //Test
+
+
                 }
                 if(minute==0)//Kiểm tra 1 tiếng 1 lần, xem có đề nghị sửa máy nào chưa đóng không
                 {
@@ -70,6 +74,30 @@ namespace APIServerNFC.API_Admin
                            
                         }
 
+                    }
+                    if(hour==2||hour==8)//2 giờ sáng hoặc 8 giờ sáng
+                    {
+                        using (SqlConnection sqlConnection = prs.Connect())
+                        {
+                            try
+                            {
+                                sqlConnection.Open();
+                                SqlCommand sqlCommand = new SqlCommand("[NVLDB].[dbo].NvlMsg_Master_InsertFromLXP", sqlConnection);
+                                sqlCommand.Parameters.AddWithValue("@DateBegin", DateTime.Now.AddDays(-1).ToString("MM/dd/yyyy 00:00"));
+                                sqlCommand.Parameters.AddWithValue("@DateEnd", DateTime.Now.AddDays(-1).ToString("MM/dd/yyyy 23:59"));
+
+                                //sqlCommand.Parameters.AddWithValue("@DateBegin", DateTime.Now.ToString("MM/dd/yyyy 00:00"));
+                                //sqlCommand.Parameters.AddWithValue("@DateEnd", DateTime.Now.ToString("MM/dd/yyyy 23:59"));
+                                sqlCommand.CommandType = System.Data.CommandType.StoredProcedure;
+                                sqlCommand.ExecuteNonQuery();
+                                sqlCommand.Dispose();
+                            }
+                            catch (Exception ex)
+                            {
+                                StaticClassMethod.InsertLogErrNvl(new StaticClassMethod.dbLogErr(ex));
+                            }
+                            sqlConnection.Close();
+                        }
                     }
                 }
                 if(minute%30==0&& giolamviec)//30 phút gửi tin nhắn nhắc nhở 1 lần
@@ -190,6 +218,7 @@ namespace APIServerNFC.API_Admin
                     }
 
                 }
+           
                 //Kiem
 
             }

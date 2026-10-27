@@ -904,7 +904,6 @@ namespace APIServerNFC.API_Admin
             {
                 string sql = prs.Decrypt(input.sql);
                 string jsonParams = input.json;
-
                 // Chuẩn bị MemoryStream để chứa PDF
                 using var pdfStream = new MemoryStream();
 
@@ -986,7 +985,8 @@ namespace APIServerNFC.API_Admin
             }
             catch (Exception ex)
             {
-                return Content("Lỗi tạo PDF: " + ex.Message);
+                return BadRequest("Không tạo được file PDF "+ex.Message);
+                //return Content("Lỗi tạo PDF: " + ex.Message);
             }
         }
 
@@ -1029,13 +1029,23 @@ namespace APIServerNFC.API_Admin
                                 sqlCommand.Parameters.Add(new SqlParameter(p.ParameterName, value));
                             }
                         }
-
+                        XuLyReport xuLyReport = new XuLyReport();
+                        DataTable dt = new DataTable();
                         // ---------- Lấy dữ liệu ----------
-                        DataTable dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);
+                        if (input.IsDataSet)
+                        {
+                            DataSet ds = prs.dts_sqlcmd(sqlCommand, sqlConnection);
+                            xuLyReport.GetReport(input, ds, pdfStream);
+                        }
+                        else
+                        {
+                            dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);
+                            xuLyReport.GetReport(input, dt, pdfStream);
+                        }
+
 
                         // ---------- Xuất PDF ----------
-                        XuLyReport xuLyReport = new XuLyReport();
-                        xuLyReport.GetReport(input, dt, pdfStream);
+
 
                         byte[] pdfBytes = pdfStream.ToArray();
 
@@ -1230,7 +1240,17 @@ namespace APIServerNFC.API_Admin
                 inPhieuJson.ketqua = "OK";
                 inPhieuJson.dtsource = dt;
                 inPhieuJson.id = id;
-                inPhieuJson.topic = topic;
+               
+                if(topic.StartsWith("printserver/"))
+                {
+                    inPhieuJson.topic = "printserver";
+                    inPhieuJson.printid = topic.Replace("printserver/", "");
+                }
+                else
+                {
+                    inPhieuJson.topic = topic;
+                }
+                    
                 string jsonoutputprint = JsonConvert.SerializeObject(inPhieuJson);
                 JsonMsgAndroid jsonMsgAndroid = new JsonMsgAndroid();
                 jsonMsgAndroid.typemsg = "print";
@@ -1238,7 +1258,7 @@ namespace APIServerNFC.API_Admin
 
                 if (inPhieuJson.topic != null)
                 {
-                    await _hubContext.Clients.Group(topic).SendAsync("ReceiveMessage", jsonMsgAndroid.ToJson());
+                    await _hubContext.Clients.Group(inPhieuJson.topic).SendAsync("ReceiveMessage", jsonMsgAndroid.ToJson());
                 }
             }
             catch (Exception ex)

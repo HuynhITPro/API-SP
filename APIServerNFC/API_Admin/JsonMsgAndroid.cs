@@ -31,6 +31,7 @@ namespace APIServerNFC.API_Admin
         public string id { get; set; }
         public string topic { get; set; }
         public string tablename { get; set; }
+        public string printid { get; set; }
         public string msg { get; set; }
         public string jsondata { get; set; }
         public string typename { get; set; }

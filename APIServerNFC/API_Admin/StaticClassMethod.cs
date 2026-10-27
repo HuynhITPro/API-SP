@@ -133,5 +133,20 @@ namespace APIServerNFC.API_Admin
                 Console.WriteLine(exms.Message.ToString());
             }
         }
+        public static void InsertLogErrNvl(dbLogErr dbLogErr)
+        {
+            SqlConnection sqlConnection = prs.Connect();
+            sqlConnection.Open();
+            SqlCommand sqlCommand = new SqlCommand();
+            sqlCommand.Connection = sqlConnection;
+            sqlCommand.CommandText = "NVLDB_Log.dbo.DbLogErr_Insert";
+            sqlCommand.CommandType = CommandType.StoredProcedure;
+            sqlCommand.Parameters.Add(new SqlParameter("@ErrMsg", dbLogErr.ErrMsg));
+            sqlCommand.Parameters.Add(new SqlParameter("@NameMethod", dbLogErr.NameMethod));
+            sqlCommand.Parameters.Add(new SqlParameter("@IDErr",  DBNull.Value));
+            prs.dt_sqlcmd(sqlCommand, sqlConnection);
+            sqlConnection.Close();
+            sqlCommand.Dispose();
+        }
     }
 }

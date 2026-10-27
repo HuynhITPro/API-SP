@@ -14,12 +14,15 @@ namespace APIServerNFC_Report.Api_Report
 
             if (!string.IsNullOrEmpty(module))
                 query = query.Where(t => t.Namespace != null && t.Namespace.Contains(module));
+         
 
             var matchedTypes = query.ToList();
 
             if (matchedTypes.Count == 0)
-                throw new InvalidOperationException($"Không tìm thấy report '{reportName}'" +
-                    (module != null ? $" trong module '{module}'." : "."));
+            {
+                return "Lỗi Không tìm thấy report";
+            }
+                
 
             if (matchedTypes.Count > 1)
                 throw new InvalidOperationException($"Tìm thấy {matchedTypes.Count} report trùng tên '{reportName}'.");
