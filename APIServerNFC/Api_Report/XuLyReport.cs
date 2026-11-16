@@ -1,6 +1,7 @@
 ﻿using APIServerNFC.API_Admin;
 using APIServerNFC_Report;
 using APIServerNFC_Report.Api_Report;
+using APIServerNFC_Report.Rp_KhoNVL;
 using APIServerNFC_Report.Rp_SanXuat;
 using DevExpress.XtraReports.UI;
 using Newtonsoft.Json;
@@ -120,6 +121,7 @@ namespace APIServerNFC.Api_Report
                     report = new XtraRp_DinhMucSanPham();
                     XtraRp_DinhMucSanPham(report, getDataFromSql, dtsource, stream);
                     break;
+
                 default:
 
                     var objxtrareport = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
@@ -171,6 +173,10 @@ namespace APIServerNFC.Api_Report
                 case "XtraRp_PhieuPallet":
                     report = new XtraRp_PhieuPallet();
                     XtraRp_PhieuPallet(report, getDataFromSql, dtsource, stream);
+                    break;
+                case "XtraRp_TongHopSuaChua":
+                    report = new XtraRp_TongHopSuaChua();
+                    XtraRp_TongHopSuaChua(report, getDataFromSql, dtsource, stream);
                     break;
                 default:
                     var objxtrareport = CreateReportWithName.CreateReportInstance(getDataFromSql.reportname);
@@ -694,7 +700,32 @@ namespace APIServerNFC.Api_Report
 
 
         }
+        
+        public void XtraRp_TongHopSuaChua(XtraReport report, GetDataFromSql classReport, DataSet dtsource, MemoryStream stream)
+        {
+            string ghichu = "";
+            XtraRp_TongHopSuaChua xtraRp_TongHopSuaChua = new XtraRp_TongHopSuaChua();
+            if (dtsource.Tables.Count > 1)
+            {
+                
+                XRSubreport xrqtitem = xtraRp_TongHopSuaChua.FindControl("xrSubreport1", true) as XRSubreport;
 
+
+                XtraRP_ViewTongHopUser xtraRP_ViewTongHopUser = (XtraRP_ViewTongHopUser)xrqtitem.ReportSource;
+                xtraRP_ViewTongHopUser.DataSource = dtsource.Tables[2];
+
+                XRSubreport xrqtitem2 = xtraRp_TongHopSuaChua.FindControl("xrSubreport2", true) as XRSubreport;
+
+
+                XtraRp_ViewChiTietMayHu xtraRp_ViewChiTietMayHu = (XtraRp_ViewChiTietMayHu)xrqtitem2.ReportSource;
+                xtraRp_ViewChiTietMayHu.DataSource = dtsource.Tables[0];
+                xtraRp_TongHopSuaChua.DataSource = dtsource.Tables[1];
+
+                xtraRp_TongHopSuaChua.setGhiChu(ghichu);
+            }
+            xtraRp_TongHopSuaChua.ExportToPdf(stream);
+
+        }
         private void XtraRp_BaoTriReportMayHu(XtraReport report, GetDataFromSql classReport, DataSet dtsource, MemoryStream stream)
         {
             XtraRp_BaoTriReportMayHu xtraRp_PhieuNhapKho = (XtraRp_BaoTriReportMayHu)report;

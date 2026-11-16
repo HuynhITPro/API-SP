@@ -974,13 +974,23 @@ namespace APIServerNFC.API_Admin
                                 sqlCommand.Parameters.Add(new SqlParameter(p.ParameterName, value));
                             }
                         }
-
+                        XuLyReport xuLyReport = new XuLyReport();
+                        DataTable dt = new DataTable();
                         // ---------- Lấy dữ liệu ----------
-                        DataTable dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);
+                        if (input.IsDataSet)
+                        {
+                            DataSet ds = prs.dts_sqlcmd(sqlCommand, sqlConnection);
+                            xuLyReport.GetReport(input, ds, pdfStream);
+                        }
+                        else
+                        {
+                            dt = prs.dt_sqlcmd(sqlCommand, sqlConnection);
+                            xuLyReport.GetReport(input, dt, pdfStream);
+                        }
+
 
                         // ---------- Xuất PDF ----------
-                        XuLyReport xuLyReport = new XuLyReport();
-                        xuLyReport.GetReport(input, dt, pdfStream);
+
 
                         byte[] pdfBytes = pdfStream.ToArray();
 
