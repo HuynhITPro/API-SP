@@ -24,6 +24,7 @@ namespace APIServerNFC
         public string jsondataclassname { get; set; }
         public string dtparameter { get; set; }
         public string typequery { get; set; }
+        public string printid {  get; set; }
         public bool IsPDFDirect { get; set; } = false;
         public bool IsDataSet { get; set; } = false;
     }

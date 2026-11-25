@@ -966,13 +966,13 @@ namespace APIServerNFC.API_Admin
                                 DataRow row = dtpdf.NewRow();
                                 row["filepdf"] = pdfBytes;
                                 dtpdf.Rows.Add(row);
-
-                                _ = SendMsgPrintAsync(input.id, input.topic, dtpdf);
+                               
+                                _ = SendMsgPrintAsync(input.id, input.topic, dtpdf, input.printid);
                             }
                             else
                             {
                                 // Gửi bảng để client tự tạo report
-                                _ = SendMsgPrintAsync(input.id, input.topic, dt);
+                                _ = SendMsgPrintAsync(input.id, input.topic, dt, input.printid);
                             }
                         }
 
@@ -1232,7 +1232,7 @@ namespace APIServerNFC.API_Admin
             public string NhaMay { get; set; }
             public string KhachHang { get; set; }
         }
-        private async Task SendMsgPrintAsync(string id, string topic, DataTable dt)
+        private async Task SendMsgPrintAsync(string id, string topic, DataTable dt,string printid=null)
         {
             InPhieuJson inPhieuJson = new InPhieuJson();
             try
@@ -1240,7 +1240,10 @@ namespace APIServerNFC.API_Admin
                 inPhieuJson.ketqua = "OK";
                 inPhieuJson.dtsource = dt;
                 inPhieuJson.id = id;
-               
+                if (printid != null)
+                {
+                    inPhieuJson.printid = printid;
+                }
                 if(topic.StartsWith("printserver/"))
                 {
                     inPhieuJson.topic = "printserver";
