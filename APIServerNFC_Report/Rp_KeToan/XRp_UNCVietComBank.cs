@@ -1,4 +1,5 @@
-﻿using DevExpress.XtraReports.UI;
+﻿using APIServerNFC_Report.API_Report;
+using DevExpress.XtraReports.UI;
 using System;
 using System.Collections;
 using System.ComponentModel;
@@ -13,7 +14,7 @@ namespace APIServerNFC.Api_Report
         {
             InitializeComponent();
         }
-
+        ClassDefine prs = new ClassDefine();
         private void xrCheckBox1_BeforePrint(object sender, CancelEventArgs e)
         {
             object ob = xrCheckBox1.Value;
@@ -22,16 +23,24 @@ namespace APIServerNFC.Api_Report
                 xrCheckBox1.Text = "";
                 xrCheckBox1.Checked = true;
             }
-        }
 
+        }
+        decimal thanhtien = 0;
         private void xrTableCell14_BeforePrint(object sender, CancelEventArgs e)
         {
             var cell = sender as XRTableCell;
             if (cell != null && decimal.TryParse(cell.Text, out decimal value))
             {
+                thanhtien = value;
                 var viVN = new CultureInfo("vi-VN");
                 cell.Text = value.ToString("#,0.##", viVN); // "1.234.567,89"
             }
+        }
+
+        private void xrTableCell22_BeforePrint(object sender, CancelEventArgs e)
+        {
+            var cell = sender as XRTableCell;
+            cell.Text = prs.docsonguyen(Convert.ToDouble(thanhtien));
         }
     }
 }
