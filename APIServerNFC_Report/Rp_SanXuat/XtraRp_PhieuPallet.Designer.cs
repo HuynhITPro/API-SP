@@ -1359,7 +1359,7 @@
             this.xrLabel4.Padding = new DevExpress.XtraPrinting.PaddingInfo(5, 5, 0, 0, 254F);
             this.xrLabel4.SizeF = new System.Drawing.SizeF(844.5501F, 58.42001F);
             this.xrLabel4.StylePriority.UseTextAlignment = false;
-            this.xrLabel4.Text = "(Công đoạn: Định vị --> Lắp Ráp)";
+            this.xrLabel4.Text = "(Công đoạn: Định vị --> Kho trung gian 2";
             this.xrLabel4.TextAlignment = DevExpress.XtraPrinting.TextAlignment.TopCenter;
             // 
             // xrLabel3

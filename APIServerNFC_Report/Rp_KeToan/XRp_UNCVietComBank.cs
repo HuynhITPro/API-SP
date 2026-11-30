@@ -40,7 +40,7 @@ namespace APIServerNFC.Api_Report
         private void xrTableCell22_BeforePrint(object sender, CancelEventArgs e)
         {
             var cell = sender as XRTableCell;
-            cell.Text = prs.docsonguyen(Convert.ToDouble(thanhtien));
+            cell.Text = prs.docsonguyen(Convert.ToDouble(thanhtien))+" đồng";
         }
     }
 }
