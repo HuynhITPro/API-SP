@@ -1,6 +1,6 @@
 namespace APIServerNFC.Api_Report
 {
-    partial class XtraRp_TemNhanDangXuong1Mau2
+    partial class XtraRp_TemNhanDangXuong
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@ namespace APIServerNFC.Api_Report
         private void InitializeComponent()
         {
             DevExpress.XtraPrinting.BarCode.Code128Generator code128Generator1 = new DevExpress.XtraPrinting.BarCode.Code128Generator();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraRp_TemNhanDangXuong1Mau2));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(XtraRp_TemNhanDangXuong));
             this.Detail = new DevExpress.XtraReports.UI.DetailBand();
             this.lblSerial = new DevExpress.XtraReports.UI.XRLabel();
             this.barSerial = new DevExpress.XtraReports.UI.XRBarCode();

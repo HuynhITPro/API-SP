@@ -15,9 +15,9 @@ namespace APIServerNFC.Api_Report
     ///  - cfQCHeThong: công thức @QCHeThong (Khác dài/Khác rộng/Khác dài_rộng/Dote/Ván -> QuyCach, còn lại Dày x Rộng x Dài làm tròn 0 số lẻ).
     ///  - lblHT = @ShowQCHT, lblTT = @QCThucTe (ẩn khi QC hệ thống = QuyCach hoặc không có kích thước).
     /// </summary>
-    public partial class XtraRp_TemNhanDangXuong1Mau2 : DevExpress.XtraReports.UI.XtraReport
+    public partial class XtraRp_TemNhanDangXuong : DevExpress.XtraReports.UI.XtraReport
     {
-        public XtraRp_TemNhanDangXuong1Mau2()
+        public XtraRp_TemNhanDangXuong()
         {
             InitializeComponent();
         }
