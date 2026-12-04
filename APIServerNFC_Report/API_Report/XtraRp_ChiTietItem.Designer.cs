@@ -200,7 +200,7 @@
             this.xrLabel1.SizeF = new System.Drawing.SizeF(540F, 58.42F);
             this.xrLabel1.StylePriority.UseFont = false;
             this.xrLabel1.StylePriority.UseTextAlignment = false;
-            this.xrLabel1.Text = "Chi tiết ráp";
+            this.xrLabel1.Text = "Chi tiết ráp/ 1 vế";
             this.xrLabel1.TextAlignment = DevExpress.XtraPrinting.TextAlignment.MiddleLeft;
             // 
             // MaChiTietInput

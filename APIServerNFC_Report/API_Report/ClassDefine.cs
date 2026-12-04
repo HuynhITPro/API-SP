@@ -107,7 +107,13 @@ namespace APIServerNFC_Report.API_Report
                 { chuoi = chuoi.Trim().Substring(0, chuoi.Trim().Length - 1); }
             }
             catch { }
-            return chuoi.Trim();
+            chuoi = chuoi.Trim();
+            // Viết hoa chữ cái đầu tiên
+            if (!string.IsNullOrEmpty(chuoi))
+                chuoi = char.ToUpper(chuoi[0]) + chuoi.Substring(1);
+
+            return chuoi;
+           
         }
     }
 }

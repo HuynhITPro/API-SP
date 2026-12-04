@@ -435,7 +435,8 @@
             this.xrTableCell19.Borders = ((DevExpress.XtraPrinting.BorderSide)((DevExpress.XtraPrinting.BorderSide.Left | DevExpress.XtraPrinting.BorderSide.Bottom)));
             this.xrTableCell19.Dpi = 254F;
             this.xrTableCell19.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "\'Mã keo: \'+[MaKeo]+NewLine()+\'Mã dầu: .................\'")});
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "iif(IsNullOrEmpty([MaKeo]),\'\',\'Mã keo: \'+[MaKeo]+NewLine())+\niif(iif(IsNull([IsSh" +
+                    "owMaDau]),0,1)=1,\'Mã dầu: .................\',\'\')")});
             this.xrTableCell19.Font = new DevExpress.Drawing.DXFont("Times New Roman", 10F);
             this.xrTableCell19.Multiline = true;
             this.xrTableCell19.Name = "xrTableCell19";
@@ -463,13 +464,12 @@
             // xrBarCode2
             // 
             this.xrBarCode2.Alignment = DevExpress.XtraPrinting.TextAlignment.MiddleRight;
-            this.xrBarCode2.AutoModule = true;
             this.xrBarCode2.Borders = DevExpress.XtraPrinting.BorderSide.None;
             this.xrBarCode2.Dpi = 254F;
             this.xrBarCode2.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Serial]")});
             this.xrBarCode2.LocationFloat = new DevExpress.Utils.PointFloat(25F, 3.051758E-05F);
-            this.xrBarCode2.Module = 4.08F;
+            this.xrBarCode2.Module = 3.1F;
             this.xrBarCode2.Name = "xrBarCode2";
             this.xrBarCode2.Padding = new DevExpress.XtraPrinting.PaddingInfo(3, 3, 3, 3, 254F);
             this.xrBarCode2.ShowText = false;
@@ -494,7 +494,7 @@
             this.xrPictureBox1.Dpi = 254F;
             this.xrPictureBox1.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "ImageSource", "[ImageChiTiet]")});
-            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(600.3813F, 364.6892F);
+            this.xrPictureBox1.LocationFloat = new DevExpress.Utils.PointFloat(600.38F, 364.6892F);
             this.xrPictureBox1.Name = "xrPictureBox1";
             this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1398.02F, 620F);
             this.xrPictureBox1.Sizing = DevExpress.XtraPrinting.ImageSizeMode.ZoomImage;
