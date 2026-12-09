@@ -583,7 +583,7 @@ namespace APIServerNFC.Api_Report
             this.lblMaKienAm.CanGrow = false;
             this.lblMaKienAm.Dpi = 254F;
             this.lblMaKienAm.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[MaKien]"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Trim([SoKeHoach])), [MaKien], IsNullOrEmpty(Trim([MaKien])), \'KH: \' + [SoKeHoach], [MaKien] + \' - KH: \' + [SoKeHoach])"),
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[cfTemAm]")});
             this.lblMaKienAm.Font = new DevExpress.Drawing.DXFont("Arial", 11F);
             this.lblMaKienAm.LocationFloat = new DevExpress.Utils.PointFloat(758F, 318F);
