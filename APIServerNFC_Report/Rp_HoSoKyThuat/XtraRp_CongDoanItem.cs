@@ -50,15 +50,15 @@ namespace APIServerNFC.Api_Report
         {
             XRTableCell xRTableCell = (XRTableCell)sender;
             string s = xRTableCell.Text.ToLower();
-            if (!s.Contains("đóng gói"))
-            {
-                visibletext = true;
+            //if (!s.Contains("đóng gói"))
+            //{
+            //    visibletext = true;
                
-            }
-            else
-            {
-                visibletext = false;
-            }
+            //}
+            //else
+            //{
+            //    visibletext = false;
+            //}
             //xRTableCell.Visible = visibletext;
             SubBand1.Visible = visibletext;
         }

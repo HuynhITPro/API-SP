@@ -62,15 +62,15 @@ namespace APIServerNFC.Api_Report
                 {
                     if (row.Count() > 4)
                     {
-                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 550F);
-                        this.SubBand2.HeightF = 920F;
+                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 530F);
+                        this.SubBand2.HeightF = 900F;
                       
                     }    
                     else
                     {
 
-                        this.SubBand2.HeightF = 1080F;
-                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 760F);
+                        this.SubBand2.HeightF = 1020F;
+                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 720F);
 
                     }
                        
