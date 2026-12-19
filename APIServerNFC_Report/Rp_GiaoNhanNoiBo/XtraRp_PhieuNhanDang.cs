@@ -69,8 +69,8 @@ namespace APIServerNFC.Api_Report
                     else
                     {
 
-                        this.SubBand2.HeightF = 1020F;
-                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 720F);
+                        this.SubBand2.HeightF = 1000F;
+                        this.xrPictureBox1.SizeF = new System.Drawing.SizeF(1411.777F, 700F);
 
                     }
                        
