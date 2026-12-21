@@ -583,7 +583,8 @@ namespace APIServerNFC.Api_Report
             this.lblMaKienAm.CanGrow = false;
             this.lblMaKienAm.Dpi = 254F;
             this.lblMaKienAm.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
-            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Trim([SoKeHoach])), [MaKien], IsNullOrEmpty(Trim([MaKien])), \'KH: \' + [SoKeHoach], [MaKien] + \' - KH: \' + [SoKeHoach])"),
+            new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "Iif(IsNullOrEmpty(Trim([SoKeHoach])), [MaKien], IsNullOrEmpty(Trim([MaKien])), \'K" +
+                    "H: \' + [SoKeHoach], [MaKien] + \' - KH: \' + [SoKeHoach])"),
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Visible", "[cfTemAm]")});
             this.lblMaKienAm.Font = new DevExpress.Drawing.DXFont("Arial", 11F);
             this.lblMaKienAm.LocationFloat = new DevExpress.Utils.PointFloat(758F, 318F);
@@ -642,12 +643,12 @@ namespace APIServerNFC.Api_Report
             // 
             // barSerial
             // 
-            this.barSerial.AutoModule = true;
             this.barSerial.Borders = DevExpress.XtraPrinting.BorderSide.None;
             this.barSerial.Dpi = 254F;
             this.barSerial.ExpressionBindings.AddRange(new DevExpress.XtraReports.UI.ExpressionBinding[] {
             new DevExpress.XtraReports.UI.ExpressionBinding("BeforePrint", "Text", "[Serial_NK]")});
             this.barSerial.LocationFloat = new DevExpress.Utils.PointFloat(42F, 398F);
+            this.barSerial.Module = 4.1F;
             this.barSerial.Name = "barSerial";
             this.barSerial.Padding = new DevExpress.XtraPrinting.PaddingInfo(0, 0, 0, 0, 254F);
             this.barSerial.ShowText = false;
