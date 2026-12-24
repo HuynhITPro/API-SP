@@ -134,7 +134,7 @@ Section for VCB below, the Conditions for Overseas Remittance are binding on me/
   <data name="xrTableCell39.ExpressionBindings" xml:space="preserve">
     <value>'ĐKDN/ĐKKD/GCN đầu tư/Giấy tờ khác có giá trị pháp lý tương đương số : Giấy chứng nhận đăng ký doanh nghiệp số '+[OrganizationInfo].[BusinessRegistrationNumber]
 +' '+[OrganizationInfo].[RegistrationDetails]+'
-&lt;i&gt;Business Registration/Investment Licence/any other documents of equivalent legal value No: Business registration certificate number: '+[OrganizationInfo].[BusinessRegistrationNumber]+' issued for the first time on April 18, 2001, registered for the 8th change on June 13, 2025&lt;/i&gt;'</value>
+&lt;i&gt;Business Registration/Investment Licence/any other documents of equivalent legal value No: Business registration certificate number: '+[OrganizationInfo].[BusinessRegistrationNumber]+' issued for the first time on April 18, 2001, registered for the 9th change on September 23, 2026&lt;/i&gt;'</value>
   </data>
   <data name="xrTableCell39.Text" xml:space="preserve">
     <value>ĐKDN/ĐKKD/GCN đầu tư/Giấy tờ khác có giá trị pháp lý tương đương số : Giấy chứng nhận đăng ký doanh nghiệp số: 0302307213 cấp lần đầu ngày 18/04/2001, đăng ký thay đổi lần 8 ngày 13/06/2025
